@@ -1,0 +1,21 @@
+import FfitRiccati
+
+#print axioms FfitRiccati.tri_geometry_riccati_triple_factorization
+#print axioms FfitRiccati.tri_geometry_riccati_triple_cancellation
+#print axioms FfitRiccati.tri_geometry_riccati_pairwise_cancellation
+#print axioms FfitRiccati.calogero_trace_triple_identity
+#print axioms FfitRiccati.edge_complete_square_bound
+#print axioms FfitRiccati.edge_complete_square_nonneg
+#print axioms FfitRiccati.unitary_quartic_dominates_linear
+#print axioms FfitRiccati.circle_four_point_sos_identity
+#print axioms FfitRiccati.circle_four_point_sos_nonneg
+#print axioms FfitRiccati.n3_unitary_D3_nonneg
+#print axioms FfitRiccati.brahmagupta_fibonacci_norm_mul
+#print axioms FfitRiccati.schur_hadamard_2x2_det_nonneg
+#print axioms FfitRiccati.n5_center_entry_rank2_factorization
+#print axioms FfitRiccati.disk_d3_counterexample_exact
+#print axioms FfitRiccati.rpos_n2_universal_gram_failure
+#print axioms FfitRiccati.stam_from_gram_contraction
+#print axioms FfitRiccati.abel_summation_identity
+#print axioms FfitRiccati.anova_contraction_implies_gram
+#print axioms FfitRiccati.lowner_heinz_p2_n3_counterexample_exact

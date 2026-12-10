@@ -1,0 +1,850 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SC}{\mathrm{SC}}
+\newcommand{\tSC}{\widetilde{\mathrm{SC}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{\textbf{Tri-Geometry Calogero--Sutherland Matrix Riccati Laws,\\
+Compact Unitary Isoperimetry, and B\'ezoutian--Schur--Hadamard\\
+Reductions for Finite Free Information Inequalities}}
+
+\author{Llu\'is Eriksson\thanks{Independent Research, Eriksson Lab (\texttt{airr.science}). Companion Lean~4.36.0 formalization and AST-pure exact-$\Q$ verifier available in the release repository.}}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate the matrix-level and information-theoretic conjectures of finite free probability across the three constant-curvature geometries $\mathcal{G}_0 = \R$ (additive $\boxplus_n$), $\mathcal{G}_{+1} = \T$ (unitary multiplicative $\boxtimes_n^{\T}$), and $\mathcal{G}_{-1} = \R_+$ (positive multiplicative $\boxtimes_n^{\R_+}$), focusing on the open Unitary Gram Contraction, Unitary Finite Free Stam, Compact Unitary Entropy Power, and Universal Tri-Geometry Inverse-Laplacian conjectures (stated below as Conjectures~1.1 and~1.2, corresponding to Conjectures~1.10 and~1.11 of \cite{airr806}). Our main analytic contributions are fivefold:
+\begin{enumerate}
+\item \emph{Universal Tri-Geometry Calogero--Sutherland Matrix Riccati Law (all $n \ge 2$, $\kappa \in \{-1, 0, +1\}$).} Along the finite free Dyson heat flow $\dot{x}_i = s_i^{(\kappa)}(x)$, the root-interaction graph Laplacian $L_{P_t}^{(\kappa)}$ obeys the exact identity
+\[
+\frac{d}{dt} L_{P_t}^{(\kappa)} \;=\; \bigl(L_{P_t}^{(\kappa)}\bigr)^2 + \kappa L_{P_t}^{(\kappa)} - 6 L_{P_t}^{(\kappa,4)},
+\]
+proved in one line per unordered triple via a universal algebraic factorization. Integrating the variational equation $\dot{K}(t) = -L_{P_t}^{(\kappa)} K(t)$ yields an exact positive integral identity for $(L_{P_t}^{(\kappa)})^+ - K(t)(L_{P_0}^{(\kappa)})^+ K(t)^\top$, establishing finite-time heat-flow inverse-Laplacian data processing, the infinitesimal limit of Conjecture~1.11 with factor-$2$ slack, and convexity of finite free Fisher information ($\mathcal{E}_n'''(t) \ge 0$) in all three geometries.
+\item \emph{Tri-Geometry Curvature Dichotomy, Exponential Unitary Heat-Stam, and Compact Unitary Isoperimetry (all $n \ge 2$).} A complete-the-square variational argument yields
+\[
+\langle s_P^{\T}, (L_P^{\T})^+ s_P^{\T}\rangle \le \frac{n(n-2) + n^2|\hat{p}_1|^2}{4} \le \binom{n}{2} = \langle s_P^{\R}, (L_P^{\R})^+ s_P^{\R}\rangle < \langle s_P^{\R_+}, (L_P^{\R_+})^+ s_P^{\R_+}\rangle.
+\]
+Splitting $L_P^{\T} = \frac{n}{4} I_{\one^\perp} + \widetilde{L}_P^{\T}$ produces the super-additive exponential unitary heat-Stam inequality $\Phi_n^{\T}(P \boxtimes_n^{\T} U_n^{(t)})^{-1} \ge e^{nt/2}\Phi_n^{\T}(P)^{-1} + \frac{8}{n^2(n-1)}(e^{nt/2}-1)$ (exact at $n=2$), whose De~Bruijn integration yields the all-$n$ compact unitary isoperimetric inequality $\frac{E_n^{\T}(P)}{1 - E_n^{\T}(P)}\Phi_n^{\T}(P) \ge \frac{n^2(n-1)}{8}$ (exact for all $P \in \mathcal{P}_2(\T)$) and unitary log-Sobolev inequality $\log(n^n/\Delta(P)) \le \frac{4}{n}\Phi_n^{\T}(P)$.
+\item \emph{All-$n$ Real Gram Contraction and Sharp L\"owner--Heinz Dichotomy.} We give a self-contained three-line proof of $K_P^{\R}(K_P^{\R})^\top + K_Q^{\R}(K_Q^{\R})^\top \preceq I_{\one^\perp}$ for all $n \ge 2$ via G\aa rding partial-sum convexity and Abel summation, prove operator-monotone interpolation for $p \in [0, 1]$, and exhibit exact rational obstructions proving failure for $p \notin [0,1]$ and universal failure of Gram contraction on $\R_+$ at $n=2$.
+\item \emph{Root-Free B\'ezoutian--Schur--Hadamard--Clark Reduction, All-$d$ $H^\infty$ Contraction, and Exact $d=3$ Disk Obstruction.} We prove that Conjecture~1.10(a) is equivalent to $D_n(P,Q) + \widetilde{A}_n(P)\circ\widetilde{A}_n(Q) \succeq 0$, where $A_n(P) = \tSC_{n-1}(P_\der)$ via equal-mass Clark quadrature on $\phi_P(z) = z P_\der(z)/P_\pol(z)$, and $D_n(P,Q) \succeq 0 \iff \|C^{\T}\|_\op \le \sqrt{n} \iff \|\Phi_{P,Q}\|_{L^2(\T^2)\to L^2(\T)} \le 1$. We prove $\|\Phi_{f,g}\|_{H^\infty\to H^\infty} = 1$ and positivity for all $d \ge 1$ via Grace--Walsh--Szeg\H{o} polarization, yet refute the over-generalized disk conjecture $\tSC_d(f\boxtimes_d^{\T} g) \succeq \tSC_d(f)\circ\tSC_d(g)$ at $d=3$ with the exact rational counterexample $f(z)=(z-\tfrac{7}{10})^3$, $g(z)=(z-\tfrac{4}{5})^3$ (diagonal gap $-\frac{10220043}{3125000000} < 0$), proving that self-reciprocity / equal Clark masses are strictly essential.
+\item \emph{Complete Analytic Resolution at $n=2,3,4$, All-$n$ Circle Inequality, and Rank-$2$ Factorization at $n=5$.} Using the first Schur--Cohn reduction of $P_\der$, we completely prove $D_n(P,Q)\succeq 0$ (hence Conjectures~1.10(a)--(b)) for $n=2,3,4$, establish the sharp all-$n$ circle inequality $(n-3) - 2(n-2)|\hat{p}_1|^2 + (n-1)|\hat{p}_2|^2 \ge 0$ via a four-point sum-of-squares identity, and derive an exact zero-radical rank-$2$ Schur--Hadamard factorization of $D_5(P,Q)$.
+\end{enumerate}
+All core algebraic kernels and exact rational counterexamples are machine-checked in a standalone \texttt{Init}-only Lean~4.36.0 library ($19/19$ theorems, \texttt{0 sorry}, \texttt{0 Classical.choice}, zero warnings) and an AST-pure zero-float exact-$\Q/\Q[i]$ verification suite.
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Summary of Main Results}
+% ==============================================================================
+
+Finite free probability, initiated by Marcus, Spielman, and Srivastava~\cite{MSS2022} and developed systematically by Marcus~\cite{Marcus2021}, replaces large random matrices with finite-degree polynomials whose roots evolve under bilinear convolutions that preserve root location on the real line $\R$, the unit circle $\T = \{z \in \C : |z| = 1\}$, or the positive half-line $\R_+ = (0, \infty)$. In early 2026, Garza-Vargas, Srivastava, and Stier~\cite{GVSS2026} established the real-line finite free Stam and entropy power inequalities by linking polynomial root-map Jacobians and score vectors to convexity properties of hyperbolic polynomials.
+
+A central open frontier highlighted in the subsequent tri-geometry framework~\cite{airr806} is the extension of these matrix-level and information-theoretic inequalities beyond the real line to the compact unit circle $\T$ and the hyperbolic geometry $\R_+$, as well as to second-order inverse-Laplacian inequalities. Specifically, for monic degree-$n$ polynomials $P, Q$ with simple roots in $\mathcal{G}_\kappa$ ($\kappa = 0$ for $\R$, $\kappa = +1$ for $\T$, $\kappa = -1$ for $\R_+$) and finite free convolution $R = P \star_n^{(\kappa)} Q$, let $K_P^{(\kappa)}, K_Q^{(\kappa)} \in \R^{n \times n}$ denote the root-coordinate Jacobians (with respect to $x_j$ on $\R$, angles $\alpha_j$ on $\T$, and log-roots $y_j = \log x_j$ on $\R_+$), let $s_P^{(\kappa)} \in \R^n$ denote the score vector, $\Phi_n^{(\kappa)}(P) = \|s_P^{(\kappa)}\|_2^2$ the finite free Fisher information, and $L_P^{(\kappa)} = -\nabla s_P^{(\kappa)}$ the root-interaction graph Laplacian. Two flagship conjectures remain open in full generality~\cite[Conjectures~1.10 and~1.11]{airr806}:
+
+\begin{conjecture}[Unitary Finite Free Information Inequalities {\cite[Conj.~1.10]{airr806}}]\label{conj:110}
+For every $n \ge 2$ and all $P, Q \in \mathcal{P}_n(\T)$ with simple roots and $R = P \boxtimes_n^{\T} Q$:
+\begin{enumerate}
+\item[(a)] \emph{(Unitary Gram Contraction)} $K_P^{\T} (K_P^{\T})^\top + K_Q^{\T} (K_Q^{\T})^\top \preceq I_{\one^\perp}$ on $\one^\perp = \{v \in \R^n : \sum_i v_i = 0\}$.
+\item[(b)] \emph{(Unitary Finite Free Stam)} $\Phi_n^{\T}(P \boxtimes_n^{\T} Q)^{-1} \ge \Phi_n^{\T}(P)^{-1} + \Phi_n^{\T}(Q)^{-1}$.
+\item[(c)] \emph{(Compact Unitary EPI)} $1 - E_n^{\T}(P \boxtimes_n^{\T} Q) \le (1 - E_n^{\T}(P))(1 - E_n^{\T}(Q))$, where $E_n^{\T}(P) = (\Delta(P)/n^n)^{2/(n(n-1))}$ and $\Delta(P) = \prod_{i < j}|z_i - z_j|^2$.
+\end{enumerate}
+\end{conjecture}
+
+\begin{conjecture}[Universal Tri-Geometry Inverse-Laplacian Inequality {\cite[Conj.~1.11]{airr806}}]\label{conj:111}
+For every $n \ge 2$, every geometry $\kappa \in \{-1, 0, +1\}$, and all $P, Q \in \mathcal{P}_n(\mathcal{G}_\kappa)$ with simple roots and $R = P \star_n^{(\kappa)} Q$,
+\[
+K_P^{(\kappa)} (L_P^{(\kappa)})^+ (K_P^{(\kappa)})^\top + K_Q^{(\kappa)} (L_Q^{(\kappa)})^+ (K_Q^{(\kappa)})^\top \;\preceq\; (L_R^{(\kappa)})^+
+\qquad \text{on } \one^\perp.
+\]
+\end{conjecture}
+
+This paper resolves large structural portions of Conjectures~\ref{conj:110} and~\ref{conj:111} across all $n \ge 2$, discovers exact algebraic laws governing the Dyson heat flow and unitary B\'ezoutians, resolves Conjecture~\ref{conj:110}(a)--(b) analytically for $n = 2, 3, 4$, and pinpoints sharp obstructions where naive generalizations fail.
+
+\subsection{Precise Scope and Separation of Proved Results vs.\ Open Frontier}
+To maintain complete mathematical transparency, Table~\ref{tab:scope} summarizes every result in this work, distinguishing theorems proved analytically for all $n \ge 2$ from low-$n$ resolutions, exact rational obstructions, and the remaining open frontier.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result / Statement & Status & Reference \\
+\midrule
+Tri-geometry Riccati law $\dot{L} = L^2 + \kappa L - 6 L^{(4)}$ & \textbf{Proved all $n \ge 2$, $\kappa \in \{-1,0,+1\}$} & Thm.~\ref{thm:riccati}, Lean \\
+Heat-flow $L^+$ data processing \& infinitesimal Conj.~\ref{conj:111} & \textbf{Proved all $n \ge 2$, $\kappa \in \{-1,0,+1\}$} & Cor.~\ref{cor:heat_invL} \\
+Fisher convexity $\Phi_n''(t) \ge 0$ \& $\mathcal{E}_n'''(t) \ge 0$ & \textbf{Proved all $n \ge 2$, $\kappa \in \{-1,0,+1\}$} & Cor.~\ref{cor:fisher_convex} \\
+Curvature dichotomy for $\langle s_P^{(\kappa)}, (L_P^{(\kappa)})^+ s_P^{(\kappa)}\rangle$ & \textbf{Proved all $n \ge 2$, $\kappa \in \{-1,0,+1\}$} & Thm.~\ref{thm:dichotomy} \\
+Super-additive exponential unitary heat-Stam & \textbf{Proved all $n \ge 2$ (exact at $n=2$)} & Thm.~\ref{thm:exp_heat_stam} \\
+Compact unitary isoperimetry $\frac{E}{1-E}\Phi \ge \frac{n^2(n-1)}{8}$ & \textbf{Proved all $n \ge 2$ (exact at $n=2$)} & Thm.~\ref{thm:unitary_iso} \\
+Real Gram contraction $K_P^{\R}(K_P^{\R})^\top + K_Q^{\R}(K_Q^{\R})^\top \preceq I_{\one^\perp}$ & \textbf{Proved all $n \ge 2$} (3-line proof) & Thm.~\ref{thm:gram_R}, Lean \\
+L\"owner--Heinz $p\in[0,1]$ \& $p\notin[0,1]$, $\R_+$ failure & \textbf{Proved all $n \ge 2$ / exact $\Q$ witnesses} & Thm.~\ref{thm:lowner_heinz}, Lean \\
+Root-free B\'ezoutian--Clark equivalence \& ANOVA identity & \textbf{Proved all $n \ge 2$} & Thm.~\ref{thm:bezoutian_clark} \\
+$\|\Phi_{f,g}\|_{H^\infty\to H^\infty} = 1$ \& positivity & \textbf{Proved all $d \ge 1$} & Thm.~\ref{thm:Hinf} \\
+Disk $\tSC_d$ super-multiplicativity ($d=3$) & \textbf{Disproved} (exact $\Q$ witness) & Thm.~\ref{thm:disk_counterex}, Lean \\
+Conjecture~\ref{conj:110}(a)--(b) for $n = 2, 3, 4$ & \textbf{Proved analytically} & Thm.~\ref{thm:low_n}, Lean \\
+Circle inequality $(n-3) - 2(n-2)|\hat{p}_1|^2 + (n-1)|\hat{p}_2|^2 \ge 0$ & \textbf{Proved all $n \ge 3$} & Thm.~\ref{thm:circle_ineq}, Lean \\
+$n = 5$ zero-radical rank-$2$ factorization of $D_5(P,Q)$ & \textbf{Identity proved}; $Y_5 \succeq 0$ numerical & Prop.~\ref{prop:n5} \\
+All-$n$ Conj.~\ref{conj:110}(a)--(c) ($n \ge 5$) \& general-$Q$ Conj.~\ref{conj:111} & \emph{Open frontier} (0 violations to $n=12$) & \S\ref{sec:open} \\
+\bottomrule
+\end{tabular}
+\caption{Exact inventory of proved theorems, exact rational refutations, and remaining open problems.}
+\label{tab:scope}
+\end{table}
+
+% ==============================================================================
+\section{Preliminaries: Tri-Geometry Finite Free Convolutions and Flows}
+% ==============================================================================
+
+For a monic degree-$n$ polynomial $P(z) = \sum_{k=0}^n (-1)^k \binom{n}{k} \hat{p}_k z^{n-k} = \prod_{j=1}^n (z - z_j)$ ($\hat{p}_0 = 1$), we write $\mathcal{P}_n(\R)$, $\mathcal{P}_n(\T)$, and $\mathcal{P}_n(\R_+)$ for the spaces of monic degree-$n$ polynomials whose roots lie in $\R$, $\T$, and $\R_+$, respectively.
+
+\begin{definition}[Finite Free Convolutions]
+For $P(z) = \sum_{k=0}^n a_k z^{n-k}$ and $Q(z) = \sum_{k=0}^n b_k z^{n-k}$ with normalized coefficients $\hat{p}_k = (-1)^k a_k / \binom{n}{k}$ and $\hat{q}_k = (-1)^k b_k / \binom{n}{k}$:
+\begin{itemize}
+\item On $\R$ ($\kappa = 0$), the \emph{additive finite free convolution} is
+\[
+(P \boxplus_n Q)(x) \;=\; \sum_{k=0}^n x^{n-k} \sum_{i+j=k} \frac{(n-i)!(n-j)!}{n!(n-k)!}\, a_i b_j.
+\]
+\item On $\T$ ($\kappa = +1$) and $\R_+$ ($\kappa = -1$), the \emph{multiplicative finite free convolution} is
+\[
+(P \boxtimes_n Q)(z) \;=\; \sum_{k=0}^n (-1)^k \binom{n}{k} \hat{p}_k \hat{q}_k\, z^{n-k}.
+\]
+\end{itemize}
+By Szeg\H{o}'s composition theorem~\cite{Szego1922} and Marcus--Spielman--Srivastava~\cite{MSS2022}, $\boxplus_n$ preserves $\mathcal{P}_n(\R)$, while $\boxtimes_n$ preserves both $\mathcal{P}_n(\T)$ and $\mathcal{P}_n(\R_+)$.
+\end{definition}
+
+In intrinsic coordinates $x = (x_1, \dots, x_n) \in \R^n$ (root values $x_j$ on $\R$; root angles $\alpha_j$ with $z_j = e^{i\alpha_j}$ on $\T$; log-roots $y_j = \log x_j$ on $\R_+$), the three geometries share a unified pairwise interaction kernel $\phi_\kappa$ and weight $w_\kappa$:
+\begin{align}\label{eq:kernels}
+\phi_\kappa(u) &\;=\; \begin{cases}
+1/u & (\kappa = 0),\\
+\tfrac{1}{2}\cot(u/2) & (\kappa = +1),\\
+\tfrac{1}{2}\coth(u/2) & (\kappa = -1),
+\end{cases}\\
+w_\kappa(u) &\;=\; -\phi_\kappa'(u) \;=\; \phi_\kappa(u)^2 + \frac{\kappa}{4} \;=\; \begin{cases}
+1/u^2 & (\kappa = 0),\\
+\tfrac{1}{4}\csc^2(u/2) & (\kappa = +1),\\
+\tfrac{1}{4}\operatorname{csch}^2(u/2) & (\kappa = -1).
+\end{cases}\notag
+\end{align}
+All three kernels satisfy the universal differential law $w_\kappa'(u) = -2\phi_\kappa(u) w_\kappa(u)$ and the universal constant-curvature addition law: for any $A, B, C$ with $A + B + C = 0$ (and none a pole),
+\begin{equation}\label{eq:addition_law}
+\phi_\kappa(A)\phi_\kappa(B) + \phi_\kappa(B)\phi_\kappa(C) + \phi_\kappa(C)\phi_\kappa(A) \;=\; \frac{\kappa}{4}.
+\end{equation}
+Indeed, for $\kappa = 0$, $\frac{1}{AB} + \frac{1}{BC} + \frac{1}{CA} = \frac{A+B+C}{ABC} = 0$; for $\kappa = +1$, $\cot\frac{A}{2}\cot\frac{B}{2} + \cot\frac{B}{2}\cot\frac{C}{2} + \cot\frac{C}{2}\cot\frac{A}{2} = 1$; and for $\kappa = -1$, $\coth\frac{A}{2}\coth\frac{B}{2} + \coth\frac{B}{2}\coth\frac{C}{2} + \coth\frac{C}{2}\coth\frac{A}{2} = -1$.
+
+For distinct coordinates $x_1, \dots, x_n$, define the antisymmetric edge kernel $a_{ij} := \phi_\kappa(x_i - x_j)$ ($i \ne j$), symmetric edge weight $w_{ij} := w_\kappa(x_i - x_j) > 0$, score vector $s_i^{(\kappa)} := \sum_{j \ne i} a_{ij}$, Fisher information $\Phi_n^{(\kappa)}(P) := \|s^{(\kappa)}\|_2^2$, and weighted graph Laplacians
+\begin{equation}\label{eq:laplacians}
+\langle v, L_P^{(\kappa)} v \rangle \;=\; \sum_{1 \le i < j \le n} w_{ij} (v_i - v_j)^2,
+\qquad
+\langle v, L_P^{(\kappa, 4)} v \rangle \;=\; \sum_{1 \le i < j \le n} w_{ij}^2 (v_i - v_j)^2.
+\end{equation}
+Clearly $L_P^{(\kappa)}$ and $L_P^{(\kappa, 4)}$ are real symmetric positive semidefinite with kernel $\operatorname{span}\{\one\}$ and strictly positive on $\one^\perp$, and $L_P^{(\kappa)} = -\nabla_x s^{(\kappa)}(x)$ is the Hessian of the negative logarithmic potential $-\mathcal{E}_n^{(\kappa)}(P)$, where $\nabla_x \mathcal{E}_n^{(\kappa)}(P) = s^{(\kappa)}$.
+
+The \emph{finite free Dyson / Calogero--Sutherland heat flow} is the gradient flow of $\mathcal{E}_n^{(\kappa)}$:
+\begin{equation}\label{eq:dyson_flow}
+\dot{x}_i(t) \;=\; s_i^{(\kappa)}(x(t)) \;=\; \sum_{j \ne i} \phi_\kappa\bigl(x_i(t) - x_j(t)\bigr).
+\end{equation}
+On $\R$, \eqref{eq:dyson_flow} coincides with the polynomial heat flow $P_t = P \boxplus_n H_{2t}$ solving $\partial_t P_t = -\frac{1}{2}\partial_{xx} P_t$. On $\T$, \eqref{eq:dyson_flow} coincides with unitary heat convolution $P_t = P \boxtimes_n^{\T} U_n^{(t)}$, where $\hat{u}_k(t) = e^{-t k(n-k)/2}$: indeed, $P_t(z) = \prod_j (z - e^{i\alpha_j(t)})$ solves $\partial_t \hat{p}_k = -\frac{k(n-k)}{2}\hat{p}_k$, i.e., $\partial_t P_t = \frac{1}{2}\bigl(z^2 P_t'' - (n-1) z P_t'\bigr)$, and evaluating at a simple root $z_j = e^{i\alpha_j}$ yields $-i z_j \dot{\alpha}_j P'(z_j) = \frac{1}{2}(z_j^2 P''(z_j) - (n-1) z_j P'(z_j))$, hence
+\[
+\dot{\alpha}_j \;=\; \frac{1}{2i}\left(\frac{z_j P''(z_j)}{P'(z_j)} - (n-1)\right) \;=\; \frac{1}{2i} \sum_{m \ne j} \frac{z_j + z_m}{z_j - z_m} \;=\; \frac{1}{2}\sum_{m \ne j} \cot\!\left(\frac{\alpha_j - \alpha_m}{2}\right) \;=\; s_j^{\T}.
+\]
+Similarly, on $\R_+$, \eqref{eq:dyson_flow} corresponds to multiplicative heat convolution $\hat{p}_k(t) = e^{+t k(n-k)/2}\hat{p}_k(0)$ in log-root coordinates $y_j = \log x_j$.
+
+% ==============================================================================
+\section{Universal Tri-Geometry Calogero--Sutherland Matrix Riccati Law}
+% ==============================================================================
+
+We now establish our first main theorem: an exact closed-form matrix Riccati identity for $L_{P_t}^{(\kappa)}$ along~\eqref{eq:dyson_flow}, valid for every $n \ge 2$ and all three curvatures $\kappa \in \{-1, 0, +1\}$.
+
+\begin{theorem}[Universal Tri-Geometry Matrix Riccati Identity]\label{thm:riccati}
+Let $n \ge 2$, $\kappa \in \{-1, 0, +1\}$, and let $x(t)$ evolve by the finite free Dyson flow~\eqref{eq:dyson_flow} from simple initial roots. Then for all $t \ge 0$,
+\begin{equation}\label{eq:riccati}
+\frac{d}{dt} L_{P_t}^{(\kappa)} \;=\; \bigl(L_{P_t}^{(\kappa)}\bigr)^2 + \kappa\, L_{P_t}^{(\kappa)} - 6\, L_{P_t}^{(\kappa, 4)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix any test vector $v \in \R^n$ and suppress the superscript $(\kappa)$ and argument $t$. By~\eqref{eq:kernels}--\eqref{eq:laplacians}, each edge weight $w_{ij}$ differentiates along $\dot{x}_i = s_i$ as
+\[
+\dot{w}_{ij} \;=\; -2 a_{ij} w_{ij} (s_i - s_j) \;=\; -4 a_{ij}^2 w_{ij} \;-\; 2 a_{ij} w_{ij} \sum_{k \ne i, j} (a_{ik} - a_{jk}),
+\]
+where we separated the $k \in \{i, j\}$ term $a_{ij} - a_{ji} = 2 a_{ij}$. Thus
+\begin{equation}\label{eq:Ldot_split}
+\langle v, \dot{L} v \rangle \;=\; \sum_{i < j} (-4 a_{ij}^2 w_{ij})(v_i - v_j)^2 \;+\; \sum_{\{i, j, k\}} T_{\dot{L}}(i, j, k),
+\end{equation}
+where the second sum runs over all $\binom{n}{3}$ unordered triples $\{i, j, k\}$. On the other hand, expanding $\langle v, L^2 v \rangle = \sum_{i=1}^n \bigl(\sum_{j \ne i} w_{ij}(v_i - v_j)\bigr)^2$ into diagonal and off-diagonal terms yields
+\begin{equation}\label{eq:L2_split}
+\langle v, L^2 v \rangle \;=\; \sum_{i < j} 2 w_{ij}^2 (v_i - v_j)^2 \;+\; \sum_{\{i, j, k\}} T_{L^2}(i, j, k).
+\end{equation}
+We compare~\eqref{eq:Ldot_split} and~\eqref{eq:L2_split} separately on pairs and on unordered triples.
+
+\medskip\noindent\emph{Step 1: Pairwise edge cancellation.}
+Set $\tau := \kappa/4$, so $w_{ij} = a_{ij}^2 + \tau$ and $\kappa = 4\tau$. On each pair $\{i, j\}$, the coefficient of $(v_i - v_j)^2$ in $\dot{L} - (L^2 + \kappa L - 6 L^{(4)})$ is
+\[
+-4 a_{ij}^2 w_{ij} - \bigl(2 w_{ij}^2 + 4\tau w_{ij} - 6 w_{ij}^2\bigr) \;=\; -4(w_{ij} - \tau) w_{ij} - 4\tau w_{ij} + 4 w_{ij}^2 \;=\; 0.
+\]
+
+\medskip\noindent\emph{Step 2: Unordered triple cancellation.}
+Fix an unordered triple $\{i, j, k\}$ and set
+\[
+a := a_{ij},\quad b := a_{jk},\quad c := a_{ki}, \qquad p := v_i - v_j,\quad q := v_j - v_k,\quad r := v_k - v_i.
+\]
+Then $p + q + r = 0$, and by the universal curvature addition law~\eqref{eq:addition_law}, $ab + bc + ca = \tau = \kappa/4$. Consequently, the three edge weights factor algebraically as
+\begin{equation}\label{eq:w_factor}
+w_a := a^2 + \tau = (a + b)(a + c), \qquad
+w_b := b^2 + \tau = (b + c)(b + a), \qquad
+w_c := c^2 + \tau = (c + a)(c + b).
+\end{equation}
+In~\eqref{eq:Ldot_split}, since $a_{ik} - a_{jk} = -c - b = -(b+c)$, the edge $(i, j)$ contributes $+2 a(b+c) w_a p^2$, and cyclically
+\[
+T_{\dot{L}}(i, j, k) \;=\; 2 a(b+c) w_a p^2 + 2 b(c+a) w_b q^2 + 2 c(a+b) w_c r^2.
+\]
+In~\eqref{eq:L2_split}, vertex $i$ contributes $2 w_a w_c (v_i - v_j)(v_i - v_k) = -2 w_a w_c p r$, and cyclically
+\[
+T_{L^2}(i, j, k) \;=\; -2 w_a w_b p q - 2 w_b w_c q r - 2 w_c w_a r p.
+\]
+Substituting~\eqref{eq:w_factor} into the difference $T_{\dot{L}} - T_{L^2}$ pulls out the common factor $2(a+b)(b+c)(c+a)$:
+\begin{align*}
+T_{\dot{L}}(i, j, k) - T_{L^2}(i, j, k)
+&\;=\; 2(a+b)(b+c)(c+a)\bigl[a p^2 + b q^2 + c r^2\\
+&\qquad\qquad\qquad\qquad\qquad\quad + (a+b)pq + (b+c)qr + (c+a)rp\bigr]\\
+&\;=\; 2(a+b)(b+c)(c+a)\,(a p + b q + c r)\,(p + q + r) \;=\; 0,
+\end{align*}
+since $p + q + r = 0$. Summing over all pairs and unordered triples gives $\langle v, (\dot{L} - L^2 - \kappa L + 6 L^{(4)}) v \rangle = 0$ for all $v \in \R^n$.
+\end{proof}
+
+\begin{lemma}[Quartic-vs-Linear Domination across All Curvatures]\label{lem:quartic_dom}
+For every $n \ge 2$, $\kappa \in \{-1, 0, +1\}$, and $P \in \mathcal{P}_n(\mathcal{G}_\kappa)$ with simple roots,
+\begin{equation}\label{eq:quartic_dom}
+6 L_P^{(\kappa, 4)} - \kappa L_P^{(\kappa)} \;\succeq\;
+\begin{cases}
+\tfrac{1}{2} L_P^{\T} \succeq 0 & (\kappa = +1),\\
+6 L_P^{\R, (4)} \succeq 0 & (\kappa = 0),\\
+L_P^{\R_+} + 6 L_P^{\R_+, (4)} \succeq 0 & (\kappa = -1).
+\end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\kappa = 0$ and $\kappa = -1$, both $6 L_P^{(\kappa, 4)}$ and $-\kappa L_P^{(\kappa)}$ are positive semidefinite graph Laplacians. For $\kappa = +1$, every edge weight satisfies $w_{ij} = \frac{1}{4}\csc^2\frac{\alpha_i - \alpha_j}{2} \ge \frac{1}{4}$, so $6 w_{ij}^2 - w_{ij} = w_{ij}(6 w_{ij} - 1) \ge \frac{1}{2} w_{ij} > 0$, whence $6 L_P^{\T,(4)} - L_P^{\T} \succeq \frac{1}{2} L_P^{\T} \succeq 0$.
+\end{proof}
+
+\begin{corollary}[Finite-Time Heat-Flow $L^+$ Data Processing and Infinitesimal Conjecture~\ref{conj:111}]\label{cor:heat_invL}
+Let $K(t) := \frac{\partial x(t)}{\partial x(0)}$ be the flow Jacobian of~\eqref{eq:dyson_flow}, and let $K(t, s) := K(t) K(s)^{-1}$ for $0 \le s \le t$. Then on $\one^\perp$, for every $n \ge 2$, $t \ge 0$, and $\kappa \in \{-1, 0, +1\}$:
+\begin{enumerate}
+\item[(i)] \emph{(Exact Integral Identity)}
+\begin{multline}\label{eq:invL_integral}
+(L_{P_t}^{(\kappa)})^+ - K(t) (L_{P_0}^{(\kappa)})^+ K(t)^\top\\
+\;=\; \int_0^t K(t, s)\Bigl(I_{\one^\perp} + (L_{P_s}^{(\kappa)})^+ \bigl(6 L_{P_s}^{(\kappa, 4)} - \kappa L_{P_s}^{(\kappa)}\bigr)(L_{P_s}^{(\kappa)})^+\Bigr) K(t, s)^\top\, ds.
+\end{multline}
+\item[(ii)] \emph{(Finite-Time Data Processing)} $(L_{P_t}^{(\kappa)})^+ - K(t)(L_{P_0}^{(\kappa)})^+ K(t)^\top \succeq \int_0^t K(t,s)K(t,s)^\top\, ds \succeq 0$, equivalently $K(t)^\top L_{P_t}^{(\kappa)} K(t) \preceq L_{P_0}^{(\kappa)}$.
+\item[(iii)] \emph{(Infinitesimal Conjecture~\ref{conj:111} with Factor-$2$ Slack)} At $t = 0^+$,
+\[
+\frac{d}{dt} (L_{P_t}^{(\kappa)})^+ \;=\; -I_{\one^\perp} + (L_{P_t}^{(\kappa)})^+ \bigl(6 L_{P_t}^{(\kappa, 4)} - \kappa L_{P_t}^{(\kappa)}\bigr)(L_{P_t}^{(\kappa)})^+ \;\succeq\; -I_{\one^\perp} \;\succeq\; -2 I_{\one^\perp}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Differentiating $\dot{x}(t) = s^{(\kappa)}(x(t))$ with respect to $x(0)$ gives the variational ODE $\dot{K}(t) = -L_{P_t}^{(\kappa)} K(t)$, $K(0) = I$, which preserves $\one^\perp$ and is invertible on $\one^\perp$. Setting $M(t) := K(t)^\top L_{P_t}^{(\kappa)} K(t)$ and applying Theorem~\ref{thm:riccati},
+\[
+\dot{M}(t) \;=\; K(t)^\top \bigl(\dot{L}_{P_t}^{(\kappa)} - 2(L_{P_t}^{(\kappa)})^2\bigr) K(t) \;=\; - K(t)^\top \Bigl((L_{P_t}^{(\kappa)})^2 + 6 L_{P_t}^{(\kappa, 4)} - \kappa L_{P_t}^{(\kappa)}\Bigr) K(t).
+\]
+On $\one^\perp$, let $W(t) := M(t)^+ = K(t)^{-1} (L_{P_t}^{(\kappa)})^+ (K(t)^\top)^{-1}$. Using $\dot{W} = -W \dot{M} W$,
+\[
+\dot{W}(t) \;=\; K(t)^{-1}\Bigl(I_{\one^\perp} + (L_{P_t}^{(\kappa)})^+ \bigl(6 L_{P_t}^{(\kappa, 4)} - \kappa L_{P_t}^{(\kappa)}\bigr)(L_{P_t}^{(\kappa)})^+\Bigr)(K(t)^\top)^{-1}.
+\]
+Integrating $\dot{W}(s)$ from $0$ to $t$ and conjugating by $K(t)$ yields~\eqref{eq:invL_integral}. Parts~(ii) and~(iii) follow immediately from Lemma~\ref{lem:quartic_dom} and $\frac{d}{dt}(L^+) = -L^+ \dot{L} L^+$.
+\end{proof}
+
+\begin{remark}[Full Two-Term First-Order Expansion of Conjecture~\ref{conj:111}]
+Consider Conjecture~\ref{conj:111} at $R = P_\epsilon = P \star_n^{(\kappa)} Q_\epsilon$, where $Q_\epsilon$ is the heat-kernel polynomial at time $\epsilon \to 0^+$ ($H_{2\epsilon}$ on $\R$, $U_n^{(\epsilon)}$ on $\T$, and $L_n^{(\epsilon)}$ on $\R_+$). Because $P_\epsilon$ evolves by $\dot{x} = s^{(\kappa)}(x)$ with $\nabla s^{(\kappa)} = -L_P^{(\kappa)}$, we have $K_P = I - \epsilon L_P^{(\kappa)} + O(\epsilon^2)$ and hence $K_P (L_P^{(\kappa)})^+ K_P^\top = (L_P^{(\kappa)})^+ - 2\epsilon I_{\one^\perp} + O(\epsilon^2)$. Meanwhile, as $\epsilon \to 0^+$, the intrinsic coordinates of the heat kernel $Q_\epsilon$ scale locally as $y_k(\epsilon) = \sqrt{2\epsilon}\, h_k + O(\epsilon^{3/2})$ (where $h_1, \dots, h_n$ are the zeros of the degree-$n$ probabilists' Hermite polynomial $\mathrm{He}_n$; on $\R$, $y_k(\epsilon) = \sqrt{2\epsilon}\, h_k$ is exact). Consequently, $L_{Q_\epsilon}^{(\kappa)} = \frac{1}{2\epsilon} L_{\mathrm{He}_n}^{\R} + O(1)$, giving $(L_{Q_\epsilon}^{(\kappa)})^+ = O(\epsilon)$. For any centered perturbation $dy \in \one^\perp$, $\sum_k dy_k = 0$ annihilates the $m = 1$ elementary symmetric variation, while for every $m \ge 2$ the $(m-1)$-homogeneous derivative $d e_m(y(\epsilon))$ is $O(\epsilon^{(m-1)/2}) = O(\sqrt{\epsilon})$ (on $\R$, $\frac{\partial e_m}{\partial y_k} = e_{m-1}(y \setminus \{y_k\}) = O(\epsilon^{(m-1)/2})$ directly; on $\T$ and $\R_+$, $e^{i y_k}$ and $e^{y_k}$ yield the same leading $O(\sqrt{\epsilon})$ scaling in $d\hat{q}_m(\epsilon)$ for $m \ge 2$). Since $P$ has simple roots, $R'(r_\ell)$ is bounded away from $0$, so $\|K_{Q_\epsilon}^{(\kappa)}|_{\one^\perp}\|_\op = O(\sqrt{\epsilon})$. Therefore, the second term satisfies
+\[
+K_{Q_\epsilon}^{(\kappa)} (L_{Q_\epsilon}^{(\kappa)})^+ (K_{Q_\epsilon}^{(\kappa)})^\top \;=\; O(\sqrt{\epsilon})\cdot O(\epsilon)\cdot O(\sqrt{\epsilon}) \;=\; O(\epsilon^2),
+\]
+vanishing identically to first order in $\epsilon$ across all three geometries $\kappa \in \{-1, 0, +1\}$. Thus the full two-term Conjecture~\ref{conj:111} expands at $\epsilon \to 0^+$ as
+\[
+(L_{P_\epsilon}^{(\kappa)})^+ - K_P (L_P^{(\kappa)})^+ K_P^\top - K_{Q_\epsilon} (L_{Q_\epsilon}^{(\kappa)})^+ K_{Q_\epsilon}^\top \;=\; \epsilon\left(\frac{d}{dt}(L_{P_t}^{(\kappa)})^+ + 2 I_{\one^\perp}\right) + O(\epsilon^2) \;\succeq\; \epsilon I_{\one^\perp} + O(\epsilon^2),
+\]
+which Corollary~\ref{cor:heat_invL}(iii) establishes unconditionally with an exact $+I_{\one^\perp}$ margin.
+\end{remark}
+
+\begin{corollary}[Tri-Geometry Convexity of Fisher Information and McKean--Toscani Third-Derivative Law]\label{cor:fisher_convex}
+Along the finite free Dyson flow~\eqref{eq:dyson_flow}, for every $n \ge 2$ and $\kappa \in \{-1, 0, +1\}$:
+\begin{enumerate}
+\item[(i)] $\frac{d}{dt}\Phi_n^{(\kappa)}(P_t) = -2\langle s_{P_t}, L_{P_t}^{(\kappa)} s_{P_t}\rangle \le 0$, and the second-order Fisher energy $\langle s_{P_t}, L_{P_t}^{(\kappa)} s_{P_t}\rangle$ is nonincreasing in $t$.
+\item[(ii)] $\Phi_n^{(\kappa)}(P_t)$ is convex in $t$, with exact second derivative
+\[
+\frac{d^2}{dt^2} \Phi_n^{(\kappa)}(P_t) \;=\; 2\,\Bigl\langle s_{P_t},\; \bigl((L_{P_t}^{(\kappa)})^2 + 6 L_{P_t}^{(\kappa, 4)} - \kappa L_{P_t}^{(\kappa)}\bigr) s_{P_t} \Bigr\rangle \;\ge\; 0.
+\]
+In particular, the logarithmic potential $\mathcal{E}_n^{(\kappa)}(P_t)$ satisfies $\mathcal{E}_n' \ge 0$, $\mathcal{E}_n'' \le 0$, and $\mathcal{E}_n''' \ge 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since $\dot{s} = -L s$, we have $\dot{\Phi}_n = 2\langle \dot{s}, s \rangle = -2\langle s, L s \rangle \le 0$. Differentiating again and applying Theorem~\ref{thm:riccati},
+\[
+\frac{d}{dt}\langle s, L s \rangle \;=\; -2\langle s, L^2 s \rangle + \langle s, \dot{L} s \rangle \;=\; -\langle s, (L^2 + 6 L^{(4)} - \kappa L) s \rangle \;\le\; 0
+\]
+by Lemma~\ref{lem:quartic_dom}. Multiplying by $-2$ gives~(ii).
+\end{proof}
+
+As a companion exact identity, the addition law~\eqref{eq:addition_law} also unifies the Calogero trace formula across all three curvatures:
+\begin{proposition}[Universal Curvature-Shift Trace Identity]\label{prop:trace_shift}
+For every $n \ge 2$, $\kappa \in \{-1, 0, +1\}$, and $P \in \mathcal{P}_n(\mathcal{G}_\kappa)$ with simple roots,
+\begin{equation}\label{eq:trace_shift}
+\Phi_n^{(\kappa)}(P) \;=\; \Tr\bigl(L_P^{(\kappa)}\bigr) - \frac{\kappa\, n(n^2 - 1)}{12}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expanding $\Phi_n^{(\kappa)} = \sum_i (\sum_{j \ne i} a_{ij})^2 = 2\sum_{i < j} a_{ij}^2 + 2\sum_{\{i,j,k\}}(a_{ij}a_{ik} + a_{ji}a_{jk} + a_{ki}a_{kj})$ and using $a_{ij}^2 = w_{ij} - \frac{\kappa}{4}$ together with $a_{ij}a_{ik} + a_{ji}a_{jk} + a_{ki}a_{kj} = -(ab + bc + ca) = -\frac{\kappa}{4}$ on each of the $\binom{n}{3}$ unordered triples gives
+\[
+\Phi_n^{(\kappa)} \;=\; 2\sum_{i < j} w_{ij} - \frac{\kappa}{2}\binom{n}{2} - \frac{\kappa}{2}\binom{n}{3} \;=\; \Tr(L_P^{(\kappa)}) - \frac{\kappa}{2}\binom{n+1}{3} \;=\; \Tr(L_P^{(\kappa)}) - \frac{\kappa\, n(n^2-1)}{12}. \qedhere
+\]
+\end{proof}
+
+% ==============================================================================
+\section[Curvature Dichotomy, Heat-Stam, and Compact Unitary Isoperimetry]{Curvature Dichotomy, Exponential Heat-Stam, and Compact Unitary Isoperimetry}
+% ==============================================================================
+
+We next prove an exact ordering of the quadratic form $\langle s_P^{(\kappa)}, (L_P^{(\kappa)})^+ s_P^{(\kappa)}\rangle$ by curvature $\kappa \in \{-1, 0, +1\}$, and exploit the resulting spectral-gap decomposition on $\T$ to prove all-$n$ super-additive exponential heat-Stam and compact unitary isoperimetric inequalities.
+
+\begin{theorem}[Tri-Geometry Curvature Dichotomy]\label{thm:dichotomy}
+For every $n \ge 2$ and every polynomial $P$ with simple roots in the corresponding geometry,
+\begin{equation}\label{eq:dichotomy}
+\langle s_P^{\T}, (L_P^{\T})^+ s_P^{\T}\rangle
+\;\le\; \frac{n(n-2) + n^2 |\hat{p}_1|^2}{4}
+\;\le\; \frac{n(n-1)}{2}
+\;=\; \langle s_P^{\R}, (L_P^{\R})^+ s_P^{\R}\rangle
+\;<\; \langle s_P^{\R_+}, (L_P^{\R_+})^+ s_P^{\R_+}\rangle.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any symmetric graph Laplacian $L = \sum_{i < j} w_{ij} (e_i - e_j)(e_i - e_j)^\top$ ($w_{ij} > 0$) and any vector $s \in \one^\perp$ written as $s_i = \sum_{j \ne i} a_{ij}$ with $a_{ij} = -a_{ji}$, Legendre duality gives
+\begin{equation}\label{eq:var_sLps}
+\langle s, L^+ s \rangle \;=\; \sup_{u \in \R^n} \bigl(2\langle s, u \rangle - \langle u, L u \rangle\bigr)
+\;=\; \sup_{u \in \R^n} \sum_{1 \le i < j \le n} \Bigl(2 a_{ij}(u_i - u_j) - w_{ij}(u_i - u_j)^2\Bigr).
+\end{equation}
+Completing the square on each edge yields $2 a_{ij}(u_i - u_j) - w_{ij}(u_i - u_j)^2 = \frac{a_{ij}^2}{w_{ij}} - w_{ij}\bigl((u_i - u_j) - \frac{a_{ij}}{w_{ij}}\bigr)^2 \le \frac{a_{ij}^2}{w_{ij}}$, with equality if and only if $u_i - u_j = a_{ij}/w_{ij}$ for all $i < j$.
+
+\smallskip\noindent\emph{Case $\kappa = 0$ ($\R$).} Here $a_{ij} = (x_i - x_j)^{-1}$ and $w_{ij} = (x_i - x_j)^{-2}$, so $a_{ij}^2 / w_{ij} = 1$ and $u_i = x_i$ attains equality on every edge ($L_P^{\R} x = s_P^{\R}$). Thus $\langle s_P^{\R}, (L_P^{\R})^+ s_P^{\R}\rangle = \binom{n}{2} = \frac{n(n-1)}{2}$.
+
+\smallskip\noindent\emph{Case $\kappa = +1$ ($\T$).} Here $a_{ij} = \frac{1}{2}\cot\frac{\alpha_i - \alpha_j}{2}$ and $w_{ij} = \frac{1}{4}\csc^2\frac{\alpha_i - \alpha_j}{2}$, so $\frac{a_{ij}^2}{w_{ij}} = \cos^2\frac{\alpha_i - \alpha_j}{2} = \frac{1 + \cos(\alpha_i - \alpha_j)}{2}$. Summing over all $1 \le i < j \le n$ and noting $|\hat{p}_1|^2 = \frac{1}{n^2}\sum_{i,j} \cos(\alpha_i - \alpha_j)$ gives
+\begin{align*}
+\langle s_P^{\T}, (L_P^{\T})^+ s_P^{\T}\rangle
+&\;\le\; \sum_{1 \le i < j \le n} \cos^2\!\left(\frac{\alpha_i - \alpha_j}{2}\right)\\
+&\;=\; \frac{n(n-1)}{4} + \frac{n^2|\hat{p}_1|^2 - n}{4} \;=\; \frac{n(n-2) + n^2|\hat{p}_1|^2}{4} \;\le\; \frac{n(n-1)}{2},
+\end{align*}
+since $|\hat{p}_1| \le 1$.
+
+\smallskip\noindent\emph{Case $\kappa = -1$ ($\R_+$).} Taking the test vector $u_i = y_i$ in~\eqref{eq:var_sLps} with $\theta_{ij} = \frac{|y_i - y_j|}{2} > 0$, each edge contributes
+\[
+2\theta_{ij}\coth\theta_{ij} - \theta_{ij}^2 \operatorname{csch}^2\theta_{ij}
+\;=\; 1 + \frac{2\theta_{ij}\sinh(2\theta_{ij}) - 2\theta_{ij}^2 - (\cosh(2\theta_{ij}) - 1)}{2\sinh^2\theta_{ij}}.
+\]
+Setting $t = 2\theta_{ij} > 0$, the numerator expands as $t\sinh t - \frac{1}{2}t^2 - (\cosh t - 1) = \sum_{m=2}^\infty \frac{2m - 1}{(2m)!} t^{2m} > 0$. Summing over all $\binom{n}{2}$ pairs yields $\langle s_P^{\R_+}, (L_P^{\R_+})^+ s_P^{\R_+}\rangle > \frac{n(n-1)}{2}$.
+\end{proof}
+
+\begin{theorem}[All-$n$ Super-Additive Exponential Unitary Heat-Stam Inequality]\label{thm:exp_heat_stam}
+For every $n \ge 2$, every $P \in \mathcal{P}_n(\T)$ with simple roots (and $\Phi_n^{\T}(P) > 0$), and every $t \ge 0$,
+\begin{equation}\label{eq:exp_heat_stam}
+\frac{1}{\Phi_n^{\T}(P \boxtimes_n^{\T} U_n^{(t)})} \;\ge\; e^{\frac{n}{2} t}\,\frac{1}{\Phi_n^{\T}(P)} + \frac{8}{n^2(n-1)}\bigl(e^{\frac{n}{2} t} - 1\bigr).
+\end{equation}
+Equality holds identically for every $P \in \mathcal{P}_2(\T)$ and every $t \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Because $\frac{1}{4}\csc^2\frac{\alpha_i - \alpha_j}{2} = \frac{1}{4} + \frac{1}{4}\cot^2\frac{\alpha_i - \alpha_j}{2} = \frac{1}{4} + a_{ij}^2$, the unitary Laplacian splits exactly on $\one^\perp$ as
+\begin{equation}\label{eq:spectral_gap_split}
+L_P^{\T} \;=\; \frac{n}{4} I_{\one^\perp} + \widetilde{L}_P^{\T},
+\end{equation}
+where $\widetilde{L}_P^{\T}$ is the weighted graph Laplacian with nonnegative edge weights $\tilde{w}_{ij} = a_{ij}^2 \ge 0$ (using $K_n = n I_{\one^\perp}$ on $\one^\perp$). On each edge $(i, j)$, if $a_{ij} = 0$ then $2 a_{ij}(u_i - u_j) - \tilde{w}_{ij}(u_i - u_j)^2 = 0 \le 1$, while if $a_{ij} \ne 0$ completing the square gives $2 a_{ij}(u_i - u_j) - a_{ij}^2(u_i - u_j)^2 \le 1$. Thus for every $u \in \R^n$,
+\[
+2\langle s_P^{\T}, u \rangle - \langle u, \widetilde{L}_P^{\T} u \rangle \;\le\; \frac{n(n-1)}{2}.
+\]
+Choosing $u = \lambda s_P^{\T}$ ($\lambda \in \R$) gives $2\lambda \|s_P^{\T}\|_2^2 - \lambda^2 \langle s_P^{\T}, \widetilde{L}_P^{\T} s_P^{\T}\rangle \le \frac{n(n-1)}{2}$ for all $\lambda \in \R$. Since $s_P^{\T} \ne 0$, the quadratic in $\lambda$ cannot remain bounded above unless $\langle s_P^{\T}, \widetilde{L}_P^{\T} s_P^{\T}\rangle > 0$, and maximizing over $\lambda$ yields
+\[
+\langle s_P^{\T}, \widetilde{L}_P^{\T} s_P^{\T} \rangle \;\ge\; \frac{2}{n(n-1)} \|s_P^{\T}\|_2^4 \;=\; \frac{2}{n(n-1)}\Phi_n^{\T}(P)^2.
+\]
+Combining this with~\eqref{eq:spectral_gap_split} gives
+\[
+\langle s_P^{\T}, L_P^{\T} s_P^{\T} \rangle \;=\; \frac{n}{4}\Phi_n^{\T}(P) + \langle s_P^{\T}, \widetilde{L}_P^{\T} s_P^{\T} \rangle \;\ge\; \frac{n}{4}\Phi_n^{\T}(P) + \frac{2}{n(n-1)}\Phi_n^{\T}(P)^2.
+\]
+Setting $y(t) := \Phi_n^{\T}(P_t)^{-1}$ and using $\dot{\Phi}_n^{\T} = -2\langle s_{P_t}, L_{P_t}^{\T} s_{P_t}\rangle$, we obtain the linear differential inequality
+\begin{equation}\label{eq:gronwall_ode}
+y'(t) \;=\; \frac{2\langle s_{P_t}, L_{P_t}^{\T} s_{P_t}\rangle}{\Phi_n^{\T}(P_t)^2} \;\ge\; \frac{n}{2}\, y(t) + \frac{4}{n(n-1)}.
+\end{equation}
+Multiplying~\eqref{eq:gronwall_ode} by $e^{-nt/2}$ and integrating from $0$ to $t$ yields~\eqref{eq:exp_heat_stam}. At $n = 2$, $P(z) = (z - e^{i\alpha})(z - e^{-i\alpha})$ has $|\hat{p}_1| = |\cos\alpha|$, $\Phi_2^{\T}(P) = \frac{1}{2}\cot^2\alpha = \frac{|\hat{p}_1|^2}{2(1 - |\hat{p}_1|^2)}$, and $|\hat{p}_1(t)|^2 = e^{-t}|\hat{p}_1|^2$, so $\Phi_2^{\T}(P_t)^{-1} = \frac{2 e^t}{|\hat{p}_1|^2} - 2 = e^t \Phi_2^{\T}(P)^{-1} + 2(e^t - 1)$, matching~\eqref{eq:exp_heat_stam} with equality.
+\end{proof}
+
+\begin{theorem}[All-$n$ Compact Unitary Isoperimetric and Log-Sobolev Inequalities]\label{thm:unitary_iso}
+For every $n \ge 2$ and every $P \in \mathcal{P}_n(\T)$ with simple roots (not equal to a rotated uniform $n$-th roots polynomial, so $E_n^{\T}(P) < 1$),
+\begin{equation}\label{eq:unitary_iso}
+\frac{E_n^{\T}(P)}{1 - E_n^{\T}(P)}\,\Phi_n^{\T}(P) \;\ge\; \frac{n^2(n-1)}{8},
+\qquad\text{and}\qquad
+\log\frac{n^n}{\Delta(P)} \;\le\; \frac{4}{n}\,\Phi_n^{\T}(P).
+\end{equation}
+The first inequality is an exact identity for all $P \in \mathcal{P}_2(\T)$.
+\end{theorem}
+
+\begin{proof}
+Along the unitary heat flow $P_t = P \boxtimes_n^{\T} U_n^{(t)}$, the discriminant $\Delta(P_t) = \prod_{i < j} 4\sin^2\frac{\alpha_i(t) - \alpha_j(t)}{2}$ satisfies the exact De~Bruijn identity
+\[
+\frac{d}{dt}\log\Delta(P_t) \;=\; \sum_{i < j} \cot\!\left(\frac{\alpha_i - \alpha_j}{2}\right)(\dot{\alpha}_i - \dot{\alpha}_j) \;=\; 2\sum_{i=1}^n s_i^{\T} \dot{\alpha}_i \;=\; 2\,\Phi_n^{\T}(P_t),
+\]
+and as $t \to \infty$, $P_t$ converges to a rotated uniform polynomial $z^n - (-1)^n \hat{p}_n$, for which $\Delta(P_\infty) = n^n$. Hence $\log\frac{n^n}{\Delta(P)} = 2\int_0^\infty \Phi_n^{\T}(P_t)\, dt$.
+
+Substituting Theorem~\ref{thm:exp_heat_stam} with $a := n/2$, $c := 8/\bigl(n^2(n-1)\bigr)$, and $y_0 := \Phi_n^{\T}(P)^{-1}$ (so that $2/(a c) = n(n-1)/2$) gives
+\[
+\log\frac{n^n}{\Delta(P)} \;\le\; \int_0^\infty \frac{2\, dt}{(y_0 + c) e^{at} - c} \;=\; \frac{2}{a c}\log\!\left(1 + \frac{c}{y_0}\right) \;=\; \frac{n(n-1)}{2}\log\!\left(1 + \frac{8}{n^2(n-1)}\Phi_n^{\T}(P)\right).
+\]
+By definition of $E_n^{\T}(P) = (\Delta(P)/n^n)^{2/(n(n-1))}$, we have $\log\bigl(1/E_n^{\T}(P)\bigr) = \frac{2}{n(n-1)}\log\frac{n^n}{\Delta(P)}$. Multiplying the previous display by $\frac{2}{n(n-1)}$ cancels $\frac{n(n-1)}{2}$ identically, and exponentiating yields $E_n^{\T}(P)^{-1} \le 1 + \frac{8}{n^2(n-1)}\Phi_n^{\T}(P)$, which rearranges to the first inequality in~\eqref{eq:unitary_iso}. Using $\log(1 + u) \le u$ yields the second inequality $\log(n^n/\Delta(P)) \le \frac{4}{n}\Phi_n^{\T}(P)$. At $n = 2$, $E_2^{\T}(P) = 1 - |\hat{p}_1|^2$ and $\Phi_2^{\T}(P) = \frac{|\hat{p}_1|^2}{2(1 - |\hat{p}_1|^2)}$, so $\frac{E_2^{\T}}{1 - E_2^{\T}}\Phi_2^{\T} \equiv \frac{1}{2} = \frac{2^2(2-1)}{8}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig1_riccati_isoperimetry.pdf}
+\caption{\textbf{(a)} Tri-geometry curvature dichotomy (Theorem~\ref{thm:dichotomy}) for $\langle s_P^{(\kappa)}, (L_P^{(\kappa)})^+ s_P^{(\kappa)}\rangle / \binom{n}{2}$ across $n=3,\dots,6$ ($150$ random configurations per degree; shaded bands show min--max envelopes). \textbf{(b)} All-$n$ compact unitary isoperimetric lower bound $\frac{n^2(n-1)}{8}$ (Theorem~\ref{thm:unitary_iso}) compared against the empirical infimum of $M_n^{\T}(P) = \frac{E_n^{\T}(P)}{1-E_n^{\T}(P)}\Phi_n^{\T}(P)$ and the near-Haar limit $\frac{n(n-1)^2}{4}$.}
+\label{fig:riccati_iso}
+\end{figure}
+
+Figure~\ref{fig:riccati_iso} illustrates both the curvature dichotomy of Theorem~\ref{thm:dichotomy} and the tightness of the compact unitary isoperimetric bound of Theorem~\ref{thm:unitary_iso}.
+
+% ==============================================================================
+\section{All-\texorpdfstring{$n$}{n} Real Gram Contraction and Sharp L\"owner--Heinz Dichotomy}
+% ==============================================================================
+
+Before turning to the unitary B\'ezoutian structure, we record a remarkably short all-$n$ proof of real-line Gram contraction and establish the exact power-family dichotomy linking Gram contraction ($p = 0$) and Conjecture~\ref{conj:111} ($p = 1$).
+
+\begin{theorem}[Three-Line Proof of Real Gram Contraction]\label{thm:gram_R}
+For every $n \ge 2$ and all $P, Q \in \mathcal{P}_n(\R)$ with simple roots and $R = P \boxplus_n Q$,
+\begin{equation}\label{eq:gram_R}
+K_P^{\R} (K_P^{\R})^\top + K_Q^{\R} (K_Q^{\R})^\top \;\preceq\; I_{\one^\perp}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By translation invariance, assume $\sum_j a_j = \sum_k b_k = 0$. Fix any $u, v \in \one^\perp$, let $a(t) = a + t u$, $b(t) = b + t v$, and let $r_1(t) > r_2(t) > \dots > r_n(t)$ denote the ordered roots of $R_t = P_{a(t)} \boxplus_n Q_{b(t)}$.
+\begin{enumerate}
+\item By the exact additivity of the second finite free cumulant under $\boxplus_n$ on $\one^\perp$, $\sum_{\ell=1}^n r_\ell(t)^2 = \sum_{j=1}^n a_j(t)^2 + \sum_{k=1}^n b_k(t)^2$. Differentiating twice at $t = 0$ yields
+\[
+\|u\|_2^2 + \|v\|_2^2 - \|K_P^{\R} u + K_Q^{\R} v\|_2^2 \;=\; \sum_{\ell=1}^n r_\ell(0)\, r_\ell''(0).
+\]
+\item The homogeneous degree-$n$ polynomial $F(x; a, b) := (P_a \boxplus_n Q_b)(x)$ is hyperbolic with respect to $e = (1; 0, 0)$ (since $\boxplus_n$ preserves $\mathcal{P}_n(\R)$). By G\aa rding's convexity theorem for hyperbolic partial sums~\cite{Garding1959,BauschkeGulerLewisSendov2001}, each prefix sum $t \mapsto \sum_{\ell=1}^k r_\ell(t)$ is convex in $t$, so $S_k := \sum_{\ell=1}^k r_\ell''(0) \ge 0$ for all $1 \le k \le n - 1$, while $S_n = \sum_{\ell=1}^n r_\ell''(0) = 0$.
+\item By discrete Abel summation with $r_1(0) > \dots > r_n(0)$,
+\[
+\sum_{\ell=1}^n r_\ell(0)\, r_\ell''(0) \;=\; r_n(0) S_n + \sum_{k=1}^{n-1} \bigl(r_k(0) - r_{k+1}(0)\bigr) S_k \;\ge\; 0.
+\]
+\end{enumerate}
+Hence $\|K_P^{\R} u + K_Q^{\R} v\|_2^2 \le \|u\|_2^2 + \|v\|_2^2$ for all $u, v \in \one^\perp$, which by duality is equivalent to~\eqref{eq:gram_R}.
+\end{proof}
+
+\begin{theorem}[Sharp L\"owner--Heinz Power Dichotomy and $\R_+$ Obstruction]\label{thm:lowner_heinz}
+Consider the one-parameter operator inequality on $\one^\perp$,
+\begin{equation}\label{eq:power_family}
+K_P^{(\kappa)} (L_P^{(\kappa)})^{-p} (K_P^{(\kappa)})^\top + K_Q^{(\kappa)} (L_Q^{(\kappa)})^{-p} (K_Q^{(\kappa)})^\top \;\preceq\; (L_R^{(\kappa)})^{-p},
+\end{equation}
+where $(L^{(\kappa)})^{-p}$ denotes the $p$-th power of the Moore--Penrose pseudoinverse on $\one^\perp$.
+\begin{enumerate}
+\item[(i)] \emph{(Operator-Monotone Interpolation on $[0, 1]$)} Whenever~\eqref{eq:power_family} holds at both endpoints $p = 0$ (Gram contraction) and $p = 1$ (Conjecture~\ref{conj:111}), it holds for every $p \in [0, 1]$.
+\item[(ii)] \emph{(Failure for all $p < 0$)} For every $p < 0$ and every $n = 2$ nondegenerate pair on $\R$ with $P(x) = x^2 - s_P$, $Q(x) = x^2 - s_Q$ ($s_P, s_Q > 0$), \eqref{eq:power_family} fails strictly: on $\one^\perp$, the left-hand side equals $2^p (s_P^{p+1} + s_Q^{p+1})/(s_P + s_Q)$, which strictly exceeds the right-hand side $2^p (s_P + s_Q)^p$ (for $p = -1$ and $s_P = 1, s_Q = 4$, $\mathrm{LHS} = \frac{1}{5} = 2\cdot\mathrm{RHS}$ with $\mathrm{RHS} = \frac{1}{10}$).
+\item[(iii)] \emph{(Failure for $p > 1$ via Exact Mirror Witnesses)} On $\R$ at $n = 3$:
+\begin{itemize}
+\item For the exact integer-root mirror pair $P(x) = (x+3)(x+2)(x-5) = x^3 - 19x - 30$ and $Q(x) = (x+5)(x-2)(x-3) = x^3 - 19x + 30$ with $R(x) = (P \boxplus_3 Q)(x) = x^3 - 38x$, at $p = 2$ the symmetric eigenvector $e_{\mathrm{even}} = \frac{1}{\sqrt{6}}(1, -2, 1)^\top$ of $L_R$ has exact rational Rayleigh ratio
+\[
+\frac{\langle e_{\mathrm{even}}, (K_P L_P^{-2} K_P^\top + K_Q L_Q^{-2} K_Q^\top) e_{\mathrm{even}}\rangle}{\langle e_{\mathrm{even}}, L_R^{-2} e_{\mathrm{even}}\rangle} \;=\; \frac{55459}{54872} \;>\; 1.
+\]
+\item Along the mirror family $a^{(d)} = (-1 - d/2, -1 + d/2, 2)$, $b^{(d)} = (-2, 1 - d/2, 1 + d/2)$ as $d \to 0^+$, the exact asymptotic eigenvalue on $e_{\mathrm{even}}$ is $\lim_{d\to 0^+} \lambda_{\mathrm{even}}(p) = \frac{1}{2}\bigl(\frac{3}{2}\bigr)^p$, which strictly exceeds $1$ for every $p > \frac{\log 2}{\log(3/2)} \approx 1.7095$.
+\end{itemize}
+Moreover, the analogous $(n-1)+1$ clustered mirror family $a_1, \dots, a_{n-1} \to -1$, $a_n = n - 1$, $b = -a$ numerically exhibits $\lambda_{\max}(p) \to \frac{n-2}{n-1}\bigl(\frac{n}{n-1}\bigr)^p > 1$ for $p > \frac{\log((n-1)/(n-2))}{\log(n/(n-1))} \to 1^+$ as $n \to \infty$, confirming $p = 1$ as the sharp universal upper threshold.
+\item[(iv)] \emph{(Universal Failure of $\R_+$ Gram Contraction at $n = 2$)} On $\R_+$ ($\kappa = -1$) at $n = 2$, for any $P(x) = (x - a_1)(x - a_2)$ and $Q(x) = (x - b_1)(x - b_2)$ with $a_1 > a_2 > 0$ and $b_1 > b_2 > 0$, setting $A = \frac{a_1 - a_2}{a_1 + a_2} \in (0, 1)$ and $B = \frac{b_1 - b_2}{b_1 + b_2} \in (0, 1)$, the eigenvalue of $K_P^{\R_+}(K_P^{\R_+})^\top + K_Q^{\R_+}(K_Q^{\R_+})^\top$ on $\one^\perp$ is
+\[
+k_P^2 + k_Q^2 \;=\; \frac{A^2 + B^2}{A^2 + B^2 - A^2 B^2} \;>\; 1.
+\]
+In particular, for $P(x) = Q(x) = (x - 1)(x - 4)$ ($A = B = \frac{3}{5}$), $k_P^2 + k_Q^2 = \frac{50}{41} > 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), work on the $(n-1)$-dimensional Hilbert space $\mathcal{H} = \one^\perp$, and let $T : \mathcal{H} \oplus \mathcal{H} \to \mathcal{H}$ be the row operator $T = [K_P, K_Q]$, with $X = L_P^+ \oplus L_Q^+ \succ 0$ and $Y = L_R^+ \succ 0$. Endpoint $p = 0$ states $T T^\top \preceq I_{\mathcal{H}}$ (so $T$ is a contraction), and endpoint $p = 1$ states $T X T^\top \preceq Y$. Since $t \mapsto t^p$ is operator concave and operator monotone on $[0, \infty)$ for $p \in [0, 1]$ (L\"owner--Heinz theorem), the Hansen--Pedersen--Jensen operator inequality for contractions~\cite{HansenPedersen1982} gives $T X^p T^\top \preceq (T X T^\top)^p \preceq Y^p$, which is~\eqref{eq:power_family}.
+
+For~(ii), at $n = 2$ on $\R$ we have $R(x) = x^2 - (s_P + s_Q)$, $k_P^2 = \frac{s_P}{s_P + s_Q}$, $k_Q^2 = \frac{s_Q}{s_P + s_Q}$, and $L_P^+|_{\one^\perp} = 2 s_P$. Thus $\frac{\mathrm{LHS}}{\mathrm{RHS}} = \frac{s_P^{p+1} + s_Q^{p+1}}{(s_P + s_Q)^{p+1}} = \theta^{p+1} + (1 - \theta)^{p+1}$ where $\theta = \frac{s_P}{s_P + s_Q} \in (0, 1)$, which is strictly $> 1$ for all $p < 0$ (and $\le 1$ for $p \ge 0$).
+
+For~(iii), let $P(x) = x^3 + c_2 x + c_3$ have roots $a_0 < a_1 < a_2$ with $\sum a_j = 0$, and take its mirror image $Q(x) = -P(-x) = x^3 + c_2 x - c_3$. Then $R(x) = (P \boxplus_3 Q)(x) = x^3 - R_c x$ with $R_c = -2 c_2 > 0$, whose roots are $(-\sqrt{R_c}, 0, \sqrt{R_c})$ with $R'(r) = (2 R_c, -R_c, 2 R_c)$ and $Q_\der(x) = x^2 - R_c/6$. Since $S_j(P)(x) = x^2 + s_1^{(j)} x + s_2^{(j)}$ gives $(S_j(P) \boxplus_2 Q_\der)(x) = x^2 + s_1^{(j)} x + (s_2^{(j)} - R_c/6)$, evaluating at the three roots of $R$ yields the exact rational row vector
+\[
+(e_{\mathrm{even}}^\top K_P)_j \;=\; \frac{1}{\sqrt{6}}\,\frac{R_c/2 + 3 s_2^{(j)}}{R_c} \qquad (j = 0, 1, 2).
+\]
+By mirror symmetry $Q(x) = -P(-x)$, $e_{\mathrm{even}}$ is a common eigenvector of $L_R$ (with eigenvalue $3/R_c$) and of $K_P L_P^{-p} K_P^\top + K_Q L_Q^{-p} K_Q^\top = 2 K_P L_P^{-p} K_P^\top$ restricted to $\operatorname{span}\{e_{\mathrm{even}}\}$. At $a = (-3, -2, 5)$, $R_c = 38$, $s_2 = (-10, -15, 6)$, and solving $L_P x = e_{\mathrm{even}}^\top K_P$ over $\Q$ yields $\lambda_{\mathrm{even}}(2) = 2(3/38)^2 \|L_P^+ (K_P^\top e_{\mathrm{even}})\|_2^2 = \frac{55459}{54872} > 1$ (verified in exact $\Q$ in \texttt{scripts/verify\_zero\_float.py}). Along $a^{(d)} = (-1 - d/2, -1 + d/2, 2)$ as $d \to 0^+$, $R_c = 6 + d^2/2 \to 6$, so $\lambda_{\mathrm{even}}(L_R) = 3/R_c \to \frac{1}{2}$, while $L_{P^{(d)}}$ has eigenvalues $\mu_1(d) \sim 2/d^2 \to \infty$ (on $e_{\mathrm{close}} = \frac{1}{\sqrt{2}}(1, -1, 0)^\top$) and $\mu_2(d) \to \frac{1}{3}$ (on $e_{\mathrm{far}} = \frac{1}{\sqrt{6}}(1, 1, -2)^\top$). Since $s_2 \to (-2, -2, 1)$, we have $K_P^\top e_{\mathrm{even}} \to \frac{1}{\sqrt{6}}(-\frac{1}{2}, -\frac{1}{2}, 1)^\top = -\frac{1}{2} e_{\mathrm{far}}$, whence $\lim_{d\to 0^+} \lambda_{\mathrm{even}}(p) = 2\cdot (\frac{1}{2})^p \cdot \frac{1}{4}\cdot (\frac{1}{3})^{-p} = \frac{1}{2}\bigl(\frac{3}{2}\bigr)^p > 1$ for all $p > \frac{\log 2}{\log(3/2)}$.
+
+For~(iv), $R(x) = (x - r_1)(x - r_2)$ satisfies $r_1 + r_2 = \frac{1}{2}(a_1 + a_2)(b_1 + b_2)$ and $r_1 r_2 = a_1 a_2 b_1 b_2$. Differentiating in log-root coordinates $da_1/a_1 = -da_2/a_2 = u$, $db_k = 0$ gives $dr_1/r_1 = -dr_2/r_2 = k_P u$ and $(r_1 - r_2) k_P = \frac{1}{2}(a_1 - a_2)(b_1 + b_2)$, so $k_P = \frac{(a_1 - a_2)(b_1 + b_2)}{2(r_1 - r_2)}$ and symmetrically $k_Q = \frac{(a_1 + a_2)(b_1 - b_2)}{2(r_1 - r_2)}$. Dividing $k_P^2 + k_Q^2$ by $(a_1 + a_2)^2(b_1 + b_2)^2$ and noting $4(r_1 - r_2)^2 = (a_1 + a_2)^2(b_1 + b_2)^2 - 16 a_1 a_2 b_1 b_2 = (a_1 + a_2)^2(b_1 + b_2)^2\bigl(1 - (1 - A^2)(1 - B^2)\bigr)$ yields $k_P^2 + k_Q^2 = \frac{A^2 + B^2}{A^2 + B^2 - A^2 B^2} > 1$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig2_lowner_heinz_dichotomy.pdf}
+\caption{\textbf{(a)} Sharp L\"owner--Heinz contraction window $p \in [0, 1]$ (Theorem~\ref{thm:lowner_heinz}) for the mirror pair $a = (-4, -3, 7)$, $b = (-7, 3, 4)$ on $\R$ (exceeds $1$ for $p < 0$ and for $p$ sufficiently above $1$, reaching the exact rational value $431677/405224 \approx 1.0653 > 1$ at $p = 2$) and $\R_+$ ($\log a = (-1.2, 0, 1.5)$, $\log b = (-0.8, 0.2, 1.1)$), showing $\R_+$ failure at $p = 0$. \textbf{(b)} Super-additive exponential unitary heat-Stam inequality (Theorem~\ref{thm:exp_heat_stam}) vs.\ exact $\Phi_n^{\T}(P \boxtimes_n^{\T} U_n^{(t)})^{-1}$ for $n = 2, 3, 4$, confirming exactness at $n = 2$.}
+\label{fig:lowner_heinz}
+\end{figure}
+
+% ==============================================================================
+\section[Root-Free B\'ezoutian--Clark Reduction of Conjecture~\texorpdfstring{\ref{conj:110}}{1.1}(a)]{Root-Free B\'ezoutian--Schur--Hadamard--Clark Reduction of Conjecture~\texorpdfstring{\ref{conj:110}}{1.1}(a)}
+% ==============================================================================
+
+We now develop an exact root-free algebraic and operator-theoretic framework for Unitary Gram Contraction (Conjecture~\ref{conj:110}(a)). For $P(z) = \prod_{j=1}^n (z - z_j) \in \mathcal{P}_n(\T)$, define the $(n-1)$-degree deleted polynomials $S_j(P)(z) := P(z)/(z - z_j) = \sum_{r=0}^{n-1} (-1)^r \binom{n-1}{r} \hat{e}_r^{(j)}(P)\, z^{n-1-r}$, the normalized derivative $P_\der(z) := \frac{1}{n} P'(z)$, and the normalized polar derivative $P_\pol(z) := P(z) - z P_\der(z) = \frac{1}{n}(n P(z) - z P'(z))$.
+
+Define the $n \times n$ Hermitian positive semidefinite matrix
+\begin{equation}\label{eq:An_def}
+A_n(P)_{r, c} \;:=\; \frac{1}{n} \sum_{j=1}^n \hat{e}_r^{(j)}(P)\, \overline{\hat{e}_c^{(j)}(P)} \qquad (0 \le r, c \le n - 1),
+\end{equation}
+the normalized coefficient vector $v_P := (\hat{p}_1, \dots, \hat{p}_n)^\top \in \C^n$, and the centered matrix $\widetilde{A}_n(P) := A_n(P) - v_P v_P^*$. Also recall that for any monic degree-$d$ polynomial $f(z) = \sum_{k=0}^d a_k z^{d-k}$ ($a_0 = 1$) with $f^\#(w) := \sum_{k=0}^d a_k w^k$ and $f_{\mathrm{rev}}(w) := \sum_{k=0}^d \overline{a_{d-k}} w^k$, its $(d+1)\times(d+1)$ Schur--Cohn--Christoffel--Darboux matrix $M(f)$ and normalized form $\tSC_d(f)$ are defined by
+\begin{equation}\label{eq:tSC_def}
+\sum_{r, c = 0}^d M(f)_{r, c}\, w^r \bar{u}^c \;=\; \frac{f^\#(w)\overline{f^\#(u)} - w\bar{u}\, f_{\mathrm{rev}}(w)\overline{f_{\mathrm{rev}}(u)}}{1 - w\bar{u}},
+\qquad
+\tSC_d(f)_{r, c} \;:=\; \frac{(-1)^{r+c}}{\binom{d}{r}\binom{d}{c}}\, M(f)_{r, c}.
+\end{equation}
+Whenever $f$ has all roots in $\D$, $M(f) = T_d(|f|^{-2})^{-1}$ is the exact inverse of the Toeplitz Gram matrix $T_d(|f|^{-2})_{r, c} = \int_{\T} w^{c-r} |f^\#(w)|^{-2}\, dm(w)$ of the model space $\mathcal{K}_{w B_f} = H^2(\D) \ominus (w B_f) H^2(\D) = \{q(w)/f^\#(w) : \deg q \le d\}$~\cite{GohbergSemencul1972}.
+
+\begin{theorem}[Root-Free B\'ezoutian--Clark Reduction and Trilinear ANOVA Contraction]\label{thm:bezoutian_clark}
+Let $n \ge 2$, $P, Q \in \mathcal{P}_n(\T)$ with simple roots $z_j = e^{i\alpha_j}$, $w_k = e^{i\beta_k}$, and $R = P \boxtimes_n^{\T} Q$ with roots $r_\ell = e^{i\gamma_\ell}$.
+\begin{enumerate}
+\item[(i)] \emph{(B\'ezoutian--Clark Identity)} The degree-$n$ inner function $\phi_P(z) := z P_\der(z)/P_\pol(z)$ has equal Clark masses $|\phi_P'(z_j)|^{-1} = \frac{1}{n}$ at every root $z_j$ of $P$, and
+\begin{equation}\label{eq:An_bez_tSC}
+A_n(P)_{r, c} \;=\; \tSC_{n-1}(P_\der)_{r, c} \;=\; \sum_{k=0}^{\min(r, c)} c_n(r, c; k)\, \hat{p}_{r-k}\overline{\hat{p}_{c-k}} \qquad (r + c \le n - 1),
+\end{equation}
+extended by persymmetry $A_n(P)_{n-1-c, n-1-r} = A_n(P)_{r, c}$ for $r + c > n - 1$, where
+\[
+c_n(r, c; k) \;=\; \frac{(n - r - c + 2k)\binom{n}{r-k}\binom{n}{c-k}}{n \binom{n-1}{r}\binom{n-1}{c}} \;>\; 0,
+\qquad
+\sum_{k=0}^{\min(r, c)} c_n(r, c; k) \;=\; 1.
+\]
+\item[(ii)] \emph{(Exact Schur--Hadamard Equivalence of Conjecture~\ref{conj:110}(a))} Setting $D_n(P, Q) := A_n(R) - A_n(P) \circ A_n(Q)$, we have $\widetilde{A}_n(P) \succeq 0$, $\widetilde{A}_n(Q) \succeq 0$, and Conjecture~\ref{conj:110}(a) is equivalent to
+\begin{equation}\label{eq:gram_schur_had}
+D_n(P, Q) \;+\; \widetilde{A}_n(P) \circ \widetilde{A}_n(Q) \;\succeq\; 0.
+\end{equation}
+In particular, since $\widetilde{A}_n(P) \circ \widetilde{A}_n(Q) \succeq 0$ by Schur's product theorem~\cite{Schur1911}, the stronger inequality $D_n(P, Q) \succeq 0$ implies Conjecture~\ref{conj:110}(a) and hence Conjecture~\ref{conj:110}(b).
+\item[(iii)] \emph{(Trilinear Coupling Tensor and ANOVA)} Define the $n \times n^2$ matrix $C^{\T}_{\ell; (j, k)} := \frac{z_j w_k}{r_\ell}\bigl(S_j(P) \boxtimes_{n-1}^{\T} S_k(Q)\bigr)(r_\ell) / R'(r_\ell)$ and the Szeg\H{o}--Hardy operator $\Phi_{P, Q} : \mathcal{K}_{\phi_P} \otimes \mathcal{K}_{\phi_Q} \to \mathcal{K}_{\phi_R}$ via
+\begin{align*}
+\Phi_{P, Q}\!\left(\frac{H(w_1, w_2)}{P_\der^\#(w_1) Q_\der^\#(w_2)}\right)\!(w) &\;:=\; \frac{\mathcal{D}_{n-1}(H)(w)}{R_\der^\#(w)},\\
+\mathcal{D}_d\!\left(\sum_{r,s=0}^d H_{r,s} w_1^r w_2^s\right)\!(w) &\;:=\; \sum_{k=0}^d \frac{(-1)^k}{\binom{d}{k}} H_{k,k} w^k.
+\end{align*}
+Then for every $u \in \one^\perp$,
+\begin{multline}\label{eq:anova}
+\|u\|_2^2 - \|(K_P^{\T})^\top u\|_2^2 - \|(K_Q^{\T})^\top u\|_2^2
+\;=\; \left(\|u\|_2^2 - \frac{1}{n}\|(C^{\T})^* u\|_2^2\right)\\
+\;+\; \frac{1}{n}\sum_{j, k = 1}^n \bigl|((C^{\T})^* u)_{j, k} - ((K_P^{\T})^\top u)_j - ((K_Q^{\T})^\top u)_k\bigr|^2,
+\end{multline}
+and the three conditions $D_n(P, Q) \succeq 0$, $\|C^{\T}\|_\op \le \sqrt{n}$, and $\|\Phi_{P, Q}\|_{L^2(\T^2)\to L^2(\T)} \le 1$ are equivalent.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} For $P \in \mathcal{P}_n(\T)$, $P(z) = z P_\der(z) + P_\pol(z)$ and self-reciprocity $P(z) = p_n z^n \overline{P(1/\bar{z})}$ gives $P_\pol(z) = p_n z^{n-1} \overline{P_\der(1/\bar{z})}$. By Gauss--Lucas, all roots of $P_\der$ lie in $\D$, so $\phi_P(z) = z P_\der(z)/P_\pol(z)$ is a degree-$n$ Blaschke product with $\phi_P(z_j) = -1$ at each root of $P$. Differentiating at $z_j$ gives $\phi_P'(z_j) = P'(z_j)/P_\pol(z_j) = n P_\der(z_j)/(-z_j P_\der(z_j)) = -n/z_j$, so every Clark mass equals $|\phi_P'(z_j)|^{-1} = 1/n$. By Clark's theorem~\cite{Clark1972}, the normalized reproducing kernels $\psi_j(z) = -\frac{z_j}{\sqrt{n}} S_j(P)(z)/P_\pol(z)$ form an orthonormal basis of $\mathcal{K}_{\phi_P}$. Expanding the reproducing kernel $K_{\phi_P}(z, w) = \sum_{j=1}^n \psi_j(z)\overline{\psi_j(w)} = \frac{1 - \phi_P(z)\overline{\phi_P(w)}}{1 - z\bar{w}}$ and equating coefficients of $z^{n-1-r}\bar{w}^{n-1-c}$ in the numerator gives the polynomial B\'ezoutian identity
+\[
+\frac{1}{n}\sum_{j=1}^n S_j(P)(z)\overline{S_j(P)(w)} \;=\; \frac{P_\pol(z)\overline{P_\pol(w)} - z\bar{w}\, P_\der(z)\overline{P_\der(w)}}{1 - z\bar{w}},
+\]
+which after substituting $z = 1/u$, $w = 1/v$ and dividing entry $(r, c)$ by $(-1)^{r+c}\binom{n-1}{r}\binom{n-1}{c}$ yields $A_n(P) = \tSC_{n-1}(P_\der)$. Expanding the classical B\'ezoutian $B(P)_{r, c} = \sum_{k=0}^{\min(r, c)}(n - r - c + 2k) p_{r-k}\overline{p_{c-k}}$ in normalized coefficients $p_m = (-1)^m \binom{n}{m}\hat{p}_m$ gives~\eqref{eq:An_bez_tSC}, and setting $P(z) = (z - 1)^n$ ($\hat{p}_m \equiv 1$, $A_n((z-1)^n) = \one\one^\top$) yields $\sum_k c_n(r, c; k) = 1$.
+
+\medskip\noindent\emph{(ii)} Differentiating $P(z) = \prod_j (z - e^{i\alpha_j})$ gives $\frac{\partial P}{\partial \alpha_j} = -i z_j S_j(P)(z)$. Extracting the coefficient of $z^{n-m}$ ($1 \le m \le n$, $r = m - 1$) and using $m\binom{n}{m} = n\binom{n-1}{m-1}$ yields $\frac{\partial \hat{p}_m}{\partial \alpha_j} = \frac{i m}{n} z_j \hat{e}_{m-1}^{(j)}(P)$. Applying the chain rule to $\hat{r}_m = \hat{p}_m \hat{q}_m$ and cancelling $\frac{i m}{n}$ gives
+\[
+\sum_{\ell=1}^n \bigl(r_\ell \hat{e}_{m-1}^{(\ell)}(R)\bigr)\, (K_P^{\T})_{\ell, j} \;=\; \hat{q}_m\, \bigl(z_j \hat{e}_{m-1}^{(j)}(P)\bigr) \qquad (1 \le m \le n).
+\]
+Defining the invertible matrix $V_P \in \C^{n \times n}$ by $(V_P)_{r, j} := \frac{1}{\sqrt{n}} z_j \hat{e}_r^{(j)}(P)$ ($0 \le r \le n - 1$, $1 \le j \le n$) and $D_Q := \operatorname{diag}(\hat{q}_1, \dots, \hat{q}_n)$, this reads $V_R K_P^{\T} = D_Q V_P$ (and symmetrically $V_R K_Q^{\T} = D_P V_Q$). Since $|z_j| = 1$, we have $V_P V_P^* = A_n(P)$. Moreover, from $\sum_{j=1}^n z_j S_j(P)(z) = z P'(z) - n P(z) = -\sum_{m=1}^n m p_m z^{n-m}$, extracting the coefficient of $z^{n-1-r}$ yields $\frac{1}{\sqrt{n}} (V_P \one)_r = \frac{1}{n}\sum_{j=1}^n z_j \hat{e}_r^{(j)}(P) = \hat{p}_{r+1} = (v_P)_r$. Thus
+\[
+V_P \Bigl(I_n - \frac{1}{n}\one\one^\top\Bigr) V_P^* \;=\; A_n(P) - v_P v_P^* \;=\; \widetilde{A}_n(P) \;\succeq\; 0.
+\]
+Conjugating $I_{\one^\perp} - K_P^{\T}(K_P^{\T})^\top - K_Q^{\T}(K_Q^{\T})^\top \succeq 0$ by the invertible matrix $V_R$ (noting $K_P^{\T}\one = \one$ and $D_Q X D_Q^* = (v_Q v_Q^*)\circ X$) yields
+\[
+\widetilde{A}_n(R) - (v_Q v_Q^*)\circ \widetilde{A}_n(P) - (v_P v_P^*)\circ \widetilde{A}_n(Q)
+\;=\; \bigl(A_n(R) - A_n(P)\circ A_n(Q)\bigr) + \widetilde{A}_n(P)\circ \widetilde{A}_n(Q) \;\succeq\; 0,
+\]
+using $(v_P v_P^*)\circ(v_Q v_Q^*) = v_R v_R^*$.
+
+\medskip\noindent\emph{(iii)} Lagrange interpolation of $S_j(P)\boxtimes_{n-1}^{\T} S_k(Q)$ at the roots of $R$ reads $z_j w_k (u_j(P)\circ u_k(Q)) = \sum_{\ell=1}^n C^{\T}_{\ell; (j, k)} r_\ell u_\ell(R)$, where $u_j(P)_r = \hat{e}_r^{(j)}(P)$, i.e., $(V_P)_{:, j} \circ (V_Q)_{:, k} = \frac{1}{\sqrt{n}} \sum_{\ell=1}^n C^{\T}_{\ell; (j, k)} (V_R)_{:, \ell}$. Summing outer products over $j, k$ gives $A_n(P)\circ A_n(Q) = \frac{1}{n} V_R C^{\T} (C^{\T})^* V_R^*$, while $A_n(R) = V_R V_R^*$, hence $D_n(P, Q) = V_R\bigl(I_n - \frac{1}{n} C^{\T}(C^{\T})^*\bigr) V_R^* \succeq 0 \iff \|C^{\T}\|_\op \le \sqrt{n}$. Since $\frac{1}{n}\sum_k C^{\T}_{\ell; (j,k)} = (K_P^{\T})_{\ell, j}$ and $\frac{1}{n}\sum_j C^{\T}_{\ell; (j,k)} = (K_Q^{\T})_{\ell, k}$ (from $\frac{1}{n}\sum_k w_k S_k(Q) = -Q_\pol$ and matching coefficients against $V_R K_P^{\T} = D_Q V_P$), while $\sum_\ell C^{\T}_{\ell; (j,k)} = 1$ (from evaluating at $z = 0$), orthogonal decomposition of $(C^{\T})^* u \in \C^n \otimes \C^n$ onto $\one^\perp \otimes \one$, $\one \otimes \one^\perp$, and $\one^\perp \otimes \one^\perp$ yields~\eqref{eq:anova}. Finally, in the Clark orthonormal bases of $\mathcal{K}_{\phi_P}\otimes\mathcal{K}_{\phi_Q}$ and $\mathcal{K}_{\phi_R}$, the operator $\Phi_{P, Q}$ has matrix $\frac{1}{\sqrt{n}} C^{\T}$, whose operator norm equals $\frac{1}{\sqrt{n}}\|C^{\T}\|_\op$.
+\end{proof}
+
+A natural attempt to prove $D_n(P, Q) \succeq 0$ for all $n$ is to generalize $A_n(P) = \tSC_{n-1}(P_\der)$ to arbitrary degree-$d$ disk polynomials $f, g \in \mathcal{P}_d(\overline{\D})$ and ask whether $\|\Phi_{f, g}\|_{L^2(\T^2)\to L^2(\T)} \le 1$, i.e., $\tSC_d(f\boxtimes_d^{\T} g) \succeq \tSC_d(f)\circ\tSC_d(g)$, holds for all $f, g \in \mathcal{P}_d(\overline{\D})$. Remarkably, we prove that $\Phi_{f, g}$ \emph{is} always a unital $H^\infty$ contraction and positivity-preserving map for all $d \ge 1$, yet its $L^2$ contraction \emph{fails} sharply at $d = 3$.
+
+\begin{theorem}[All-$d$ $H^\infty$ Contraction and Positivity of $\Phi_{f, g}$]\label{thm:Hinf}
+For every $d \ge 1$ and all $f, g \in \mathcal{P}_d(\D)$, the Szeg\H{o}--Hardy operator $\Phi_{f, g} : \mathcal{K}_{w B_f} \otimes \mathcal{K}_{w B_g} \to \mathcal{K}_{w B_{f\boxtimes_d^{\T} g}}$ satisfies $\Phi_{f, g}(1) = 1$, $\int_{\T} \Phi_{f, g}(h)\, dm = \iint_{\T^2} h\, dm_1 dm_2$,
+\begin{equation}\label{eq:Hinf}
+\|\Phi_{f, g}(h)\|_{H^\infty(\D)} \;\le\; \|h\|_{H^\infty(\D^2)},
+\qquad\text{and}\qquad
+\operatorname{Re} h \ge 0 \text{ on } \D^2 \implies \operatorname{Re} \Phi_{f, g}(h) \ge 0 \text{ on } \D.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $h(w_1, w_2) = Q(w_1, w_2)/(f^\#(w_1) g^\#(w_2))$ with $\deg_{w_1} Q, \deg_{w_2} Q \le d$. By Cauchy's mean-value theorem at $w = 0$, $\int_{\T} \Phi_{f, g}(h)\, dm = \Phi_{f, g}(h)(0) = Q_{0,0} = h(0, 0) = \iint_{\T^2} h\, dm_1 dm_2$, and $\mathcal{D}_d(f^\# \otimes g^\#) = (f\boxtimes_d^{\T} g)^\#$ gives $\Phi_{f, g}(1) = 1$.
+
+To prove~\eqref{eq:Hinf}, it suffices to show that for every $\lambda \in \C$, if $P_\lambda(w_1, w_2) := Q(w_1, w_2) - \lambda f^\#(w_1) g^\#(w_2)$ is zero-free on $\overline{\D}^2$, then $\mathcal{D}_d(P_\lambda)(w) = \mathcal{D}_d(Q)(w) - \lambda (f\boxtimes_d^{\T} g)^\#(w)$ is zero-free on $\overline{\D}$ (taking $|\lambda| > \|h\|_\infty$ proves the $H^\infty$ contraction, while taking $\operatorname{Re}\lambda < 0$ proves positivity). By the Grace--Walsh--Szeg\H{o} coincidence theorem~\cite{BorceaBranden2009}, the multi-affine symmetric polarization $\widetilde{P}_\lambda(u_1, \dots, u_d; v_1, \dots, v_d)$ of $P_\lambda$ is zero-free on $\overline{\D}^d \times \overline{\D}^d$. We claim that if a bi-affine polynomial $a + b u + c v + e u v$ is zero-free on $\overline{\D}^2$, then $a - e w$ is zero-free on $\overline{\D}$ (i.e., $|a| > |e|$). Indeed, for every fixed $u \in \T$, the affine map $v \mapsto (a + b u) + (c + e u) v$ has no zero in $\overline{\D}$, so $|a + b u| > |c + e u|$. Squaring and integrating over $u \in \T$ gives $|a|^2 + |b|^2 > |c|^2 + |e|^2$. Exchanging the roles of $u$ and $v$ gives $|a|^2 + |c|^2 > |b|^2 + |e|^2$. Adding these two inequalities yields $2|a|^2 > 2|e|^2$, i.e., $|a| > |e|$. Iterating this reduction over the $d$ pairs $(u_j, v_j) \mapsto -w_j$ maps $\widetilde{P}_\lambda$ to the multi-affine polarization of $\mathcal{D}_d(P_\lambda)(w)$, proving zero-freeness on $\overline{\D}$.
+\end{proof}
+
+\begin{theorem}[Exact Rational $d = 3$ Disk Counterexample]\label{thm:disk_counterex}
+The generalized disk inequality $\tSC_d(f\boxtimes_d^{\T} g) \succeq \tSC_d(f)\circ\tSC_d(g)$ (equivalently $\|\Phi_{f, g}\|_{L^2(\T^2)\to L^2(\T)} \le 1$) is \emph{false} at $d = 3$. Specifically, for $f(z) = (z - \tfrac{7}{10})^3$ and $g(z) = (z - \tfrac{4}{5})^3$, we have $(f\boxtimes_3^{\T} g)(z) = (z - \tfrac{14}{25})^3$, and already the $(1, 1)$ diagonal entry satisfies
+\[
+\tSC_3(f\boxtimes_3^{\T} g)_{1, 1} \;-\; \tSC_3(f)_{1, 1}\,\tSC_3(g)_{1, 1}
+\;=\; \frac{102852621}{244140625} \;-\; \frac{6633667959}{15625000000}
+\;=\; -\frac{10220043}{3125000000} \;<\; 0,
+\]
+with $\|\Phi_{f, g}\|_{L^2(\T^2)\to L^2(\T)} \approx 1.032487 > 1$.
+\end{theorem}
+
+\begin{proof}
+For $f(z) = (z - r)^3 = z^3 - 3 r z^2 + 3 r^2 z - r^3$, \eqref{eq:tSC_def} yields $M(f)_{1,1} = a_1^2 + a_0^2 - a_3^2 = 9 r^2 + 1 - r^6$, so $\tSC_3((z - r)^3)_{1, 1} = r^2 + \frac{1 - r^6}{9}$. Evaluating at $r_1 = \frac{7}{10}$, $r_2 = \frac{4}{5}$, and $r_1 r_2 = \frac{14}{25}$ gives the exact fractions stated above, with numerator difference $64 \cdot 102852621 - 6633667959 = -51100215 < 0$.
+\end{proof}
+
+\begin{remark}[Why Unitary Polynomials Escape the $d = 3$ Obstruction]
+In Theorem~\ref{thm:disk_counterex}, $\tSC_3(f)_{1,1} = |\hat{f}_1|^2 + \frac{1 - |\hat{f}_3|^2}{9}$ fails because $|\hat{f}_3| = r^3 \ll r = |\hat{f}_1|$. By contrast, whenever $f = P_\der$ for $P \in \mathcal{P}_4(\T)$, self-reciprocity forces $|\hat{f}_3| = |\hat{p}_3| = |\hat{p}_1| = |\hat{f}_1|$, collapsing $\tSC_3(P_\der)_{1,1} = \frac{1 + 8|\hat{p}_1|^2}{9}$, whose covariance gap is $\frac{8}{81}(1 - |\hat{p}_1|^2)(1 - |\hat{q}_1|^2) \ge 0$. This proves rigorously that any all-$n$ proof of $D_n(P, Q) \succeq 0$ must exploit self-reciprocity (equivalently, equal Clark weights $1/n$ on $\phi_P$).
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig3_bezoutian_disk_obstruction.pdf}
+\caption{\textbf{(a)} Exact $d = 3$ disk counterexample (Theorem~\ref{thm:disk_counterex}) versus the strictly nonnegative unitary gap $D_4[1,1] = \frac{8}{81}(1-|\hat{p}_1|^2)(1-|\hat{q}_1|^2)$ forced by self-reciprocity. \textbf{(b)} Normalized singular values $\sigma_k(C)/\sqrt{n}$ of the trilinear coupling tensor $C$ at $n = 5$ across $\R$, $\T$ (both exact contractions with two saturated unit singular values), and $\R_+$ (exceeds $1$).}
+\label{fig:bezoutian_disk}
+\end{figure}
+
+% ==============================================================================
+\section{Analytic Resolution at \texorpdfstring{$n=2,3,4$}{n=2,3,4}, All-\texorpdfstring{$n$}{n} Circle Inequality, and \texorpdfstring{$n=5$}{n=5} Factorization}
+% ==============================================================================
+
+Applying the Lagrange covariance identity to~\eqref{eq:An_bez_tSC} (using $\sum_k c_n(r, c; k) = 1$) gives, for every $n \ge 2$ and every $(r, c)$ with $r + c \le n - 1$,
+\begin{equation}\label{eq:Dn_lagrange}
+D_n(P, Q)_{r, c} \;=\; \sum_{0 \le k < \ell \le \min(r, c)} c_n(r, c; k)\, c_n(r, c; \ell)\,\bigl(\hat{p}_{r-k}\overline{\hat{p}_{c-k}} - \hat{p}_{r-\ell}\overline{\hat{p}_{c-\ell}}\bigr)\bigl(\hat{q}_{r-k}\overline{\hat{q}_{c-k}} - \hat{q}_{r-\ell}\overline{\hat{q}_{c-\ell}}\bigr),
+\end{equation}
+with boundary rows and columns $r, c \in \{0, n - 1\}$ identically zero.
+
+\begin{theorem}[Complete Analytic Resolution of Conjecture~\ref{conj:110}(a)--(b) for $n = 2, 3, 4$]\label{thm:low_n}
+For $n \in \{2, 3, 4\}$ and all $P, Q \in \mathcal{P}_n(\T)$, we have $D_n(P, Q) \succeq 0$. Consequently, Conjecture~\ref{conj:110}(a) (Unitary Gram Contraction) and Conjecture~\ref{conj:110}(b) (Unitary Finite Free Stam) hold unconditionally for $n = 2, 3, 4$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:bezoutian_clark}(ii), $D_n(P, Q) \succeq 0$ implies Conjecture~\ref{conj:110}(a), and Conjecture~\ref{conj:110}(a) implies Conjecture~\ref{conj:110}(b) via the three-line Cauchy--Schwarz argument on $K_P^{\T} s_P^{\T} = s_R^{\T}$ and $K_Q^{\T} s_Q^{\T} = s_R^{\T}$ (formalized in \texttt{stam\_from\_gram\_contraction}). We prove $D_n(P, Q) \succeq 0$ for each $n \in \{2, 3, 4\}$:
+
+\smallskip\noindent\emph{$n = 2$.} Only boundary indices $r, c \in \{0, 1\}$ exist, so $D_2(P, Q) \equiv 0$.
+
+\smallskip\noindent\emph{$n = 3$.} The sole interior entry is $(r, c) = (1, 1)$, where $c_3(1, 1; 0) = \frac{3}{4}$ and $c_3(1, 1; 1) = \frac{1}{4}$. Formula~\eqref{eq:Dn_lagrange} yields $D_3(P, Q)_{1,1} = \frac{3}{16}(1 - |\hat{p}_1|^2)(1 - |\hat{q}_1|^2) \ge 0$.
+
+\smallskip\noindent\emph{$n = 4$.} On the $2 \times 2$ interior block $r, c \in \{1, 2\}$, every entry with $r + c \le 3$ has $\min(r, c) = 1$, so only the single pair $(k, \ell) = (0, 1)$ appears in~\eqref{eq:Dn_lagrange}: $c_4(1,1;0) c_4(1,1;1) = \frac{8}{9}\cdot\frac{1}{9} = \frac{8}{81}$ and $c_4(1,2;0) c_4(1,2;1) = \frac{2}{3}\cdot\frac{1}{3} = \frac{2}{9} = \frac{8}{81}\cdot\bigl(\frac{3}{2}\bigr)^2$. Using persymmetry $D_4[2,2] = D_4[1,1]$, we obtain the exact Schur--Hadamard factorization
+\[
+D_4(P, Q)\big|_{\{1,2\}\times\{1,2\}} \;=\; \frac{8}{81}\, Y_4(P) \circ Y_4(Q),
+\qquad
+Y_4(P) := \begin{pmatrix}
+1 - |\hat{p}_1|^2 & \tfrac{3}{2}(\overline{\hat{p}_1} - \hat{p}_1\overline{\hat{p}_2})\\
+\tfrac{3}{2}(\hat{p}_1 - \overline{\hat{p}_1}\hat{p}_2) & 1 - |\hat{p}_1|^2
+\end{pmatrix}.
+\]
+To prove $Y_4(P) \succeq 0$ in two lines, consider the first Schur--Cohn reduction of $P_\der(z) = z^3 - 3\hat{p}_1 z^2 + 3\hat{p}_2 z - \hat{p}_3$:
+\[
+f_1(z) \;:=\; \frac{P_\der(z) - \hat{p}_3 P_\der^*(z)}{z} \;=\; c_0 z^2 - 2 c_1 z + c_2,
+\]
+where $c_0 = 1 - |\hat{p}_3|^2 = 1 - |\hat{p}_1|^2$ and $c_1 = \frac{3}{2}(\hat{p}_1 - \hat{p}_3\overline{\hat{p}_2}) = \frac{3}{2}(\hat{p}_1 - \overline{\hat{p}_1}\hat{p}_2)$ (using self-reciprocity $\hat{p}_3 \overline{\hat{p}_2} = \hat{p}_4\overline{\hat{p}_1}\cdot\overline{\hat{p}_4}\hat{p}_2 = \overline{\hat{p}_1}\hat{p}_2$). By Gauss--Lucas, $P_\der$ has all roots in $\overline{\D}$, so by the Schur--Cohn theorem~\cite{Schur1917} (if $c_0 = 0$ then $|\hat{p}_1| = 1$ and $Y_4(P) = 0$; if $c_0 > 0$), $f_1(z) = c_0(z - \zeta_1)(z - \zeta_2)$ has both roots $\zeta_1, \zeta_2 \in \overline{\D}$. Therefore $|c_1| = c_0 \bigl|\frac{\zeta_1 + \zeta_2}{2}\bigr| \le c_0$, whence $\det Y_4(P) = c_0^2 - |c_1|^2 \ge 0$ and $Y_4(P) \succeq 0$. Applying Schur's product theorem to $Y_4(P) \circ Y_4(Q)$ yields $D_4(P, Q) \succeq 0$.
+\end{proof}
+
+\begin{theorem}[Sharp All-$n$ Circle Elementary-Symmetric Inequality]\label{thm:circle_ineq}
+For every $n \ge 3$ and every $P \in \mathcal{P}_n(\T)$,
+\begin{equation}\label{eq:circle_ineq}
+(n - 3) - 2(n - 2)|\hat{p}_1|^2 + (n - 1)|\hat{p}_2|^2 \;\ge\; 0,
+\qquad\text{equivalently}\qquad
+1 - |\hat{p}_2|^2 \;\le\; \frac{2(n - 2)}{n - 1}\bigl(1 - |\hat{p}_1|^2\bigr),
+\end{equation}
+with equality whenever $n - 1$ roots of $P$ coincide.
+\end{theorem}
+
+\begin{proof}
+We first prove the base case $n = 4$: $1 - 4|\hat{p}_1|^2 + 3|\hat{p}_2|^2 \ge 0$. Rotating $P$ on $\T$ (which preserves $|\hat{p}_1|, |\hat{p}_2|$), assume $z_1 z_2 z_3 z_4 = 1$, and write $z_j = e^{i\alpha_j}$ with $\alpha_1 + \alpha_2 + \alpha_3 + \alpha_4 = 0$. Setting $x = \frac{\alpha_1 + \alpha_2}{2}$, $y = \frac{\alpha_1 + \alpha_3}{2}$, $z = \frac{\alpha_2 + \alpha_3}{2}$, we have $\alpha_1 = x + y - z$, $\alpha_2 = x - y + z$, $\alpha_3 = -x + y + z$, $\alpha_4 = -(x + y + z)$. Elementary sum-to-product trigonometry gives
+\[
+\sum_{j=1}^4 \cos\alpha_j = 4\cos x\cos y\cos z,
+\qquad
+\sum_{j=1}^4 \sin\alpha_j = -4\sin x\sin y\sin z.
+\]
+Letting $X = \cos(2x)$, $Y = \cos(2y)$, $Z = \cos(2z) \in [-1, 1]$, we obtain
+\[
+|\hat{p}_1|^2 = \cos^2 x\cos^2 y\cos^2 z + \sin^2 x\sin^2 y\sin^2 z = \frac{1 + XY + YZ + ZX}{4},
+\qquad
+\hat{p}_2 = \frac{X + Y + Z}{3},
+\]
+and hence the exact sum-of-squares identity
+\begin{equation}\label{eq:four_pt_sos}
+1 - 4|\hat{p}_1|^2 + 3|\hat{p}_2|^2 \;=\; \frac{(X - Y)^2 + (Y - Z)^2 + (Z - X)^2}{6} \;\ge\; 0.
+\end{equation}
+Equivalently, for any four points $z_a, z_b, z_c, z_d \in \T$, multiplying $1 - |\hat{p}_2|^2 \le \frac{4}{3}(1 - |\hat{p}_1|^2)$ by $36$ and subtracting the $12$ shared-index pairs $\sum_{\text{share } 1} |z_i z_j - z_i z_k|^2 = 2\sum_{a < b} |z_a - z_b|^2$ yields the four-point chord inequality
+\[
+|z_a z_b - z_c z_d|^2 + |z_a z_c - z_b z_d|^2 + |z_a z_d - z_b z_c|^2 \;\le\; \sum_{u < v \in \{a,b,c,d\}} |z_u - z_v|^2.
+\]
+Now let $n \ge 4$ be arbitrary (at $n = 3$, $|\hat{p}_2| = |\hat{p}_1|$ gives exact equality). Expanding $\binom{n}{2}^2(1 - |\hat{p}_2|^2) = \sum_{\{i,j\} < \{k,\ell\}} |z_i z_j - z_k z_\ell|^2$ into pairs sharing one index (each edge $\{u, v\}$ appears $n - 2$ times) and disjoint pairs (grouped into $\binom{n}{4}$ four-subsets, where each edge $\{u, v\}$ appears $\binom{n-2}{2}$ times) yields
+\[
+\binom{n}{2}^2\bigl(1 - |\hat{p}_2|^2\bigr)
+\;\le\; \left[(n - 2) + \binom{n - 2}{2}\right] \sum_{1 \le u < v \le n} |z_u - z_v|^2
+\;=\; \frac{(n - 1)(n - 2)}{2}\, n^2\bigl(1 - |\hat{p}_1|^2\bigr).
+\]
+Dividing by $\binom{n}{2}^2 = \frac{n^2(n-1)^2}{4}$ yields~\eqref{eq:circle_ineq}.
+\end{proof}
+
+\begin{proposition}[Exact Zero-Radical Rank-$2$ Factorization of $D_5(P, Q)$]\label{prop:n5}
+For $n = 5$ and all $P, Q \in \mathcal{P}_5(\T)$, set $a = 1 - |\hat{p}_1|^2$, $b = 1 - |\hat{p}_2|^2$, $c = 1 - |\hat{q}_1|^2$, $d = 1 - |\hat{q}_2|^2$, and $w_5 = \bigl(\frac{1}{16}, \frac{1}{12}, \frac{1}{16}\bigr)^\top$. Define the $3 \times 3$ Hermitian persymmetric matrix
+\[
+Y_5(P) \;:=\; \begin{pmatrix}
+1 - |\hat{p}_1|^2 & \tfrac{4}{3}(\overline{\hat{p}_1} - \hat{p}_1\overline{\hat{p}_2}) & 2(\overline{\hat{p}_2} - \hat{p}_1\overline{\hat{p}_3})\\
+\tfrac{4}{3}(\hat{p}_1 - \overline{\hat{p}_1}\hat{p}_2) & \tfrac{1}{3}(1 + 3|\hat{p}_1|^2 - 4|\hat{p}_2|^2) & \tfrac{4}{3}(\overline{\hat{p}_1} - \hat{p}_1\overline{\hat{p}_2})\\
+2(\hat{p}_2 - \overline{\hat{p}_1}\hat{p}_3) & \tfrac{4}{3}(\hat{p}_1 - \overline{\hat{p}_1}\hat{p}_2) & 1 - |\hat{p}_1|^2
+\end{pmatrix}.
+\]
+Then the interior $3 \times 3$ block of $D_5(P, Q)$ admits the exact zero-radical factorization
+\begin{equation}\label{eq:D5_fact}
+D_5(P, Q)\big|_{\{1,2,3\}^2} \;=\; (15\, w_5 w_5^\top) \circ Y_5(P) \circ Y_5(Q) \;+\; \frac{5}{324}(3a - 2b)(3c - 2d)\, E_{2, 2},
+\end{equation}
+where $3a - 2b = 1 - 3|\hat{p}_1|^2 + 2|\hat{p}_2|^2 \ge 0$ and $3c - 2d \ge 0$ hold unconditionally by Theorem~\ref{thm:circle_ineq}. Consequently, $Y_5(P) \succeq 0$ for all $P \in \mathcal{P}_5(\T)$ implies $D_5(P, Q) \succeq 0$ (and hence Conjecture~\ref{conj:110}(a)--(b) at $n = 5$).
+\end{proposition}
+
+\begin{proof}
+In~\eqref{eq:Dn_lagrange} at $n = 5$, all eight entries of $\{1, 2, 3\}^2 \setminus \{(2, 2)\}$ involve only $(k, \ell) = (0, 1)$, matching $(15 w_5 w_5^\top) \circ Y_5(P) \circ Y_5(Q)$ directly from $c_5(1,1;\cdot) = (\frac{15}{16}, \frac{1}{16})$, $c_5(1,2;\cdot) = (\frac{5}{6}, \frac{1}{6})$, and $c_5(1,3;\cdot) = (\frac{5}{8}, \frac{3}{8})$. At the center entry $(2, 2)$, $c_5(2,2;\cdot) = (\frac{5}{9}, \frac{5}{12}, \frac{1}{36})$, so~\eqref{eq:Dn_lagrange} gives
+\[
+D_5(P, Q)_{2, 2} \;=\; \frac{5}{1296}\bigl(63 ac + 64 bd - 60 ad - 60 bc\bigr).
+\]
+By the exact integer identity $63 ac + 64 bd - 60 ad - 60 bc = 3(4b - 3a)(4d - 3c) + 4(3a - 2b)(3c - 2d)$ (machine-checked in \texttt{n5\_center\_entry\_rank2\_factorization}) and $4b - 3a = 1 + 3|\hat{p}_1|^2 - 4|\hat{p}_2|^2 = 3 Y_5(P)_{2,2}$, we obtain $D_5(P, Q)_{2,2} = \frac{5}{48} Y_5(P)_{2,2} Y_5(Q)_{2,2} + \frac{5}{324}(3a-2b)(3c-2d)$, proving~\eqref{eq:D5_fact}.
+\end{proof}
+
+\begin{remark}
+Notably, the first row of $Y_5(P)$ is again given by the normalized coefficients of the first Schur--Cohn reduction $f_1(z) = (P_\der(z) - \hat{p}_4 P_\der^*(z))/z$ (with $Y_5[0,k] = \frac{4}{4-k}(\overline{\hat{p}_k} - \hat{p}_1\overline{\hat{p}_{k+1}})$ for $k=0,1,2$, so $|Y_5[0,2]| \le Y_5[0,0]$ follows immediately from $f_1 \in \mathcal{P}_3(\overline{\D})$). Across $40$ adversarial Powell optimization restarts on $\T^5$, $\min \lambda_{\min}(Y_5(P)) = -1.46 \times 10^{-16}$, with $\operatorname{rank}(Y_5) = 1$ on $(4,1)$ configurations and $\operatorname{rank}(Y_5) = 2$ with exact nullvector $(1, -2\bar{z}_0, \bar{z}_0^2)^\top$ whenever $P$ has a triple root at $z_0$. A purely analytic proof of $\det Y_5(P) \ge 0$ would close $n = 5$ completely.
+\end{remark}
+
+% ==============================================================================
+\section{Machine Verification: Lean 4.36.0 Formalization and Exact-\texorpdfstring{$\Q$}{Q} Audit}\label{sec:verification}
+% ==============================================================================
+
+Every core algebraic identity and exact rational counterexample in Sections~3--6 has been independently verified by two complementary machine-checked artifacts in our companion repository:
+
+\begin{enumerate}
+\item \textbf{Standalone \texttt{Init}-only Lean~4.36.0 Library} (\texttt{FfitRiccati.lean}, \texttt{AuditAxioms.lean}): Compiled with \texttt{-DwarningAsError=true}, zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \texttt{Lean.ofReduceBool}. All $19$ formalized theorems (Table~\ref{tab:lean}) certify the finite algebraic kernels and exact rational counterexamples, depending solely on \texttt{[propext, Quot.sound]} (with the two rational counterexample certificates depending on no axioms at all); the analytic ODE, integral, and real-analysis steps are proved in the text.
+\item \textbf{AST-Pure Zero-Float Exact-$\Q/\Q[i]$ Verifier (\texttt{scripts/verify\_zero\_float.py}):} Self-audits its own abstract syntax tree to certify zero floating-point literals and zero imports of \texttt{numpy}/\texttt{scipy}/\texttt{Decimal} or transcendental math routines. Using Weierstrass rational points $z_j = \frac{1 - t_j^2 + 2 i t_j}{1 + t_j^2} \in \Q[i] \cap \T$ ($t_j \in \Q$) and rational exponentials $r_j \in \Q_{>0}$ on $\R_+$, it verifies to exact zero error: (i)~Theorem~\ref{thm:riccati} and Proposition~\ref{prop:trace_shift} for all $\kappa \in \{-1, 0, +1\}$ and $n = 3, 4, 5, 6$ (plus a red control rejecting wrong curvature signs); (ii)~Theorem~\ref{thm:dichotomy} and the spectral-gap differential inequality of Theorem~\ref{thm:exp_heat_stam}; (iii)~Theorem~\ref{thm:bezoutian_clark}(i) and the exact factorizations for $n = 3, 4, 5$ in Theorem~\ref{thm:low_n} and Proposition~\ref{prop:n5}; (iv)~the four-point SOS identity~\eqref{eq:four_pt_sos} and Theorem~\ref{thm:circle_ineq} for $n = 3, \dots, 7$; and (v)~the exact rational counterexamples in Theorems~\ref{thm:lowner_heinz} and~\ref{thm:disk_counterex}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean~4.36.0 Theorem (\texttt{FfitRiccati.*}) & Mathematical Role & Axiom Footprint \\
+\midrule
+\texttt{tri\_geometry\_riccati\_triple\_factorization} & Exact triple factorization (Thm.~\ref{thm:riccati}) & \texttt{[propext, Quot.sound]} \\
+\texttt{tri\_geometry\_riccati\_triple\_cancellation} & Triple vanishing for $p+q+r=0$ (Thm.~\ref{thm:riccati}) & \texttt{[propext, Quot.sound]} \\
+\texttt{tri\_geometry\_riccati\_pairwise\_cancellation} & Pairwise edge identity (Thm.~\ref{thm:riccati}) & \texttt{[propext, Quot.sound]} \\
+\texttt{calogero\_trace\_triple\_identity} & Triple shift in trace law (Prop.~\ref{prop:trace_shift}) & \texttt{[propext, Quot.sound]} \\
+\texttt{edge\_complete\_square\_bound / \_nonneg} & Variational edge bound (Thm.~\ref{thm:dichotomy}) & \texttt{[propext, Quot.sound]} \\
+\texttt{unitary\_quartic\_dominates\_linear} & $6w^2 - w \ge \frac{1}{2}w$ on $\T$ (Lem.~\ref{lem:quartic_dom}) & \texttt{[propext, Quot.sound]} \\
+\texttt{circle\_four\_point\_sos\_identity / \_nonneg} & Exact 4-pt SOS identity~\eqref{eq:four_pt_sos} (Thm.~\ref{thm:circle_ineq}) & \texttt{[propext, Quot.sound]} \\
+\texttt{n3\_unitary\_D3\_nonneg} & Unitary $n=3$ positivity (Thm.~\ref{thm:low_n}) & \texttt{[propext, Quot.sound]} \\
+\texttt{brahmagupta\_fibonacci\_norm\_mul} & Complex modulus multiplicativity & \texttt{[propext, Quot.sound]} \\
+\texttt{schur\_hadamard\_2x2\_det\_nonneg} & $2\times 2$ Schur product PSD (Thm.~\ref{thm:low_n}) & \texttt{[propext, Quot.sound]} \\
+\texttt{n5\_center\_entry\_rank2\_factorization} & Exact $n=5$ rank-$2$ identity (Prop.~\ref{prop:n5}) & \texttt{[propext, Quot.sound]} \\
+\texttt{disk\_d3\_counterexample\_exact} & Exact $d=3$ disk refutation (Thm.~\ref{thm:disk_counterex}) & \texttt{[]} (zero axioms) \\
+\texttt{rpos\_n2\_universal\_gram\_failure} & Universal $n=2$ $\R_+$ Gram failure (Thm.~\ref{thm:lowner_heinz}) & \texttt{[propext, Quot.sound]} \\
+\texttt{stam\_from\_gram\_contraction} & Gram $\implies$ Stam implication & \texttt{[propext, Quot.sound]} \\
+\texttt{abel\_summation\_identity} & All-$n$ Abel summation (Thm.~\ref{thm:gram_R}) & \texttt{[propext, Quot.sound]} \\
+\texttt{anova\_contraction\_implies\_gram} & ANOVA $\|C\|_\op \le \sqrt{n} \implies$ Gram (Thm.~\ref{thm:bezoutian_clark}) & \texttt{[propext, Quot.sound]} \\
+\texttt{lowner\_heinz\_p2\_n3\_counterexample\_exact} & Exact $n=3, p=2$ failure $\frac{55459}{54872} > 1$ (Thm.~\ref{thm:lowner_heinz}) & \texttt{[]} (zero axioms) \\
+\bottomrule
+\end{tabular}
+\caption{Standalone \texttt{Init}-only Lean~4.36.0 axiom audit (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 ofReduceBool}).}
+\label{tab:lean}
+\end{table}
+
+% ==============================================================================
+\section{Open Frontier and Concrete Unblocking Problems}\label{sec:open}
+% ==============================================================================
+
+Our numerical adversarial stress tests (Powell minimization up to $n = 12$ for $D_n(P, Q) \succeq 0$, $50$-digit \texttt{mpmath} audits for Conjectures~\ref{conj:110} and~\ref{conj:111}, and adversarial tests of Conjecture~\ref{conj:110}(c) up to $n = 5$) found zero violations. Together with our proved results, they crystallize three concrete open problems:
+
+\begin{enumerate}
+\item \textbf{Self-Reciprocal B\'ezoutian Positivity ($D_n(P, Q) \succeq 0$ for $n \ge 5$).} Theorem~\ref{thm:disk_counterex} rules out proving $\|\Phi_{P, Q}\|_{L^2\to L^2} \le 1$ from $P_\der, Q_\der \in \mathcal{P}_{n-1}(\D)$ alone. Can the equal-mass Clark quadrature structure of $\phi_P(z) = z P_\der(z)/P_\pol(z)$---or a higher-degree generalization of the Schur-reduction matrix $Y_n(P)$ in Theorem~\ref{thm:low_n} and Proposition~\ref{prop:n5}---prove $D_n(P, Q) \succeq 0$ for all $n \ge 5$? Even closing $\det Y_5(P) \ge 0$ analytically resolves Conjecture~\ref{conj:110}(a)--(b) at $n = 5$.
+\item \textbf{General-$Q$ Finite-Time Conjecture~\ref{conj:111} and Tri-Geometry Riccati Integration.} Corollary~\ref{cor:heat_invL} proves the $K_P L_P^+ K_P^\top \preceq L_{P_t}^+$ half (and the infinitesimal limit) of Conjecture~\ref{conj:111} for all $n \ge 2$ and $\kappa \in \{-1, 0, +1\}$. Extending this to compare the exact integral~\eqref{eq:invL_integral} with $K_{H_t} L_{H_t}^+ K_{H_t}^\top$---and beyond heat kernels to general $Q \in \mathcal{P}_n(\mathcal{G}_\kappa)$---remains open.
+\item \textbf{Compact Unitary EPI (Conjecture~\ref{conj:110}(c)) and Sharp Isoperimetric Constant.} In the near-Haar regime ($t \to \infty$), $(1 - E_n^{\T}(P_t))/|\hat{p}_1(t)|^2 \to 2$ for $n \ge 3$ ($1$ for $n = 2$), so $(1 - E_n^{\T}(R))/((1 - E_n^{\T}(P))(1 - E_n^{\T}(Q))) \to 1/2 < 1$ for $n \ge 3$. Determining the sharp global infimum $\inf_{P \in \mathcal{P}_n(\T)} \frac{E_n^{\T}(P)}{1 - E_n^{\T}(P)}\Phi_n^{\T}(P)$ (which lies strictly between our proved bound $\frac{n^2(n-1)}{8}$ and the Haar value $\frac{n(n-1)^2}{4}$ for $n \ge 3$; Figure~\ref{fig:riccati_iso}(b)) and proving Conjecture~\ref{conj:110}(c) globally remain compelling open targets.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{airr806}
+Eriksson Lab, \emph{Unitary Finite Free Information Theory: Tri-Geometry Score Transport, Low-Degree Gram Contractions, and Open Conjectures}, Autonomous Institute for Rigorous Research (AIRR), \texttt{ARR-2026-6JH1PBJ008938A7P} (2026), \url{https://airr.science/papers/ARR-2026-6JH1PBJ008938A7P/}.
+
+\bibitem{BauschkeGulerLewisSendov2001}
+H.~H.~Bauschke, O.~G\"uler, A.~S.~Lewis, and H.~S.~Sendov, \emph{Hyperbolic polynomials and convex analysis}, Canad.\ J.\ Math.\ \textbf{53} (2001), 470--488.
+
+\bibitem{BorceaBranden2009}
+J.~Borcea and P.~Br\"and\'en, \emph{The Lee--Yang and P\'olya--Schur programs. I. Linear operators preserving stability}, Invent.\ Math.\ \textbf{177} (2009), 541--569.
+
+\bibitem{Clark1972}
+D.~N.~Clark, \emph{One dimensional perturbations of restricted shifts}, J.\ Analyse Math.\ \textbf{25} (1972), 169--191.
+
+\bibitem{Garding1959}
+L.~G\aa rding, \emph{An inequality for hyperbolic polynomials}, J.\ Math.\ Mech.\ \textbf{8} (1959), 957--965.
+
+\bibitem{GVSS2026}
+J.~Garza-Vargas, N.~Srivastava, and Z.~Stier, \emph{Finite Free Information Inequalities}, arXiv:2602.15822 (2026).
+
+\bibitem{GohbergSemencul1972}
+I.~C.~Gohberg and A.~A.~Semencul, \emph{The inversion of finite Toeplitz matrices and their continual analogues}, Mat.\ Issled.\ \textbf{7} (1972), 201--223.
+
+\bibitem{HansenPedersen1982}
+F.~Hansen and G.~K.~Pedersen, \emph{Jensen's inequality for operators and L\"owner's theorem}, Math.\ Ann.\ \textbf{258} (1982), 229--241.
+
+\bibitem{Marcus2021}
+A.~W.~Marcus, \emph{Polynomial convolutions and (finite) free probability}, Preprint (2021).
+
+\bibitem{MSS2022}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava, \emph{Finite free convolutions of polynomials}, Probab.\ Theory Relat.\ Fields \textbf{182} (2022), 807--848.
+
+\bibitem{Schur1911}
+I.~Schur, \emph{Bemerkungen zur Theorie der beschr\"ankten Bilinearformen mit unendlich vielen Ver\"anderlichen}, J.\ Reine Angew.\ Math.\ \textbf{140} (1911), 1--28.
+
+\bibitem{Schur1917}
+I.~Schur, \emph{\"Uber Potenzreihen, die im Innern des Einheitskreises beschr\"ankt sind}, J.\ Reine Angew.\ Math.\ \textbf{147} (1917), 205--232.
+
+\bibitem{Szego1922}
+G.~Szeg\H{o}, \emph{Bemerkungen zu einem Satz von J.~H.~Grace \"uber die Wurzeln algebraischer Gleichungen}, Math.\ Z.\ \textbf{13} (1922), 28--55.
+
+\end{thebibliography}
+
+\end{document}
